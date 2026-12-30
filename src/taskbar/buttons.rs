@@ -1076,7 +1076,12 @@ impl Host {
         self.launcher_closes();
         if let Some(old) = self.flyout.replace(open) {
             self.tip.hide();
+            let was_launcher = old.is_launcher();
             self.fade(old.flyout);
+            // The dock that came out with Start goes back.
+            if was_launcher {
+                self.refresh_hiding();
+            }
         }
     }
 

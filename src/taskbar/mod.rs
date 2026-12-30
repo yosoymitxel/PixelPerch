@@ -1674,6 +1674,7 @@ impl Host {
         // The dock never takes the focus, so a click on it doesn't close an
         // open menu by itself (#187).
         if clicked && left_open(open_before, self.open_flyout()) {
+            self.leave_launcher(false);
             self.close_flyout();
         }
         Some(LRESULT(0))

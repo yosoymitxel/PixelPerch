@@ -434,7 +434,7 @@ Say Yes when Windows asks	Di Sí cuando Windows pregunte
 Screen	Pantalla
 Screen time	Tiempo de pantalla
 Screens	Pantallas
-Screenshot	Captura de pantalla
+Screenshot	Captura
 Screenshot key	Tecla de captura
 Screenshot taken	Captura realizada
 Search	Buscar

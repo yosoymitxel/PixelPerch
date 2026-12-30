@@ -197,7 +197,11 @@ impl ToolsPanel {
         head(p, r, tr("Screenshot"));
         let inner = r.inset(PAD);
         let st = TextStyle { size: 11.0, color: theme.subtext, align: Align::Right, ..TextStyle::default() };
-        p.text(&self.key, RectF { h: HEAD, w: inner.w - 28.0, ..inner }, &st);
+        // Only beside the title, which is longer in some languages.
+        let title = TextStyle { size: 12.5, weight: 600, ..TextStyle::default() };
+        if p.text_width(tr("Screenshot"), &title) + p.text_width(&self.key, &st) + GAP <= inner.w - 28.0 {
+            p.text(&self.key, RectF { h: HEAD, w: inner.w - 28.0, ..inner }, &st);
+        }
         corner(p, r, GLYPH_FOLDER, 13.0, ToolAction::Folder, hits);
         let y = inner.y + HEAD + 8.0;
         let takes = [(tr("Area"), Take::Area), (tr("Screen"), Take::Screen), (tr("Text"), Take::Words)];

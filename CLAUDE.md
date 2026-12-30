@@ -769,6 +769,7 @@ New in 1.4.1 (2026-12-27):
   `recyclable` refuses drives, shares and what is in the bin already.
 - **Our own Start and Search** (`taskbar/launcher/`, #336, #375; wanted since
   28 December 2026, declined before): off until chosen in Settings, Taskbar.
+  A tucked dock comes out with the one that hangs from it (`panel_open` in `tuck.rs`).
   One window with several pieces of glass (`layout::Part`, `render/panes.rs`),
   which the compositor springs; `arrange` says which show and where,
   `host.rs` puts them there and draws only those that are marked. Search on the

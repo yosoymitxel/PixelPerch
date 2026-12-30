@@ -321,6 +321,8 @@ impl Host {
                 let _ = SetForegroundWindow(HWND(h as *mut _));
             }
         }
+        // The dock that came out with it goes back.
+        self.refresh_hiding();
     }
 
     /// Its window is about to go, whatever for (a click on the dock, a menu in

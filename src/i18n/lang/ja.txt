@@ -387,7 +387,6 @@ Pause notch	ノッチを一時停止
 Paused	一時停止中
 Permission wasn't given	許可されませんでした
 Photos	写真
-Pick an area or a window, from any app	どのアプリからでも範囲やウィンドウを選択
 Pin to taskbar	タスクバーにピン留めする
 Pinned items are always kept	ピン留めした項目は常に保持されます
 PixelPerch Settings	PixelPerch の設定
@@ -877,3 +876,11 @@ Scan the code with the camera	カメラでコードを読み取る
 Accept the file on the phone	スマホでファイルを承認する
 Both on the same network	どちらも同じネットワークで
 A button on the shelf and when you drag files. It uses Quick Share.	シェルフとファイルのドラッグ時に出るボタン。Quick Share を使います。
+Drag over the text to copy  ·  Enter copies it all  ·  Esc	コピーするテキストをドラッグ  ·  Enter ですべてコピー  ·  Esc
+Reading the text…	テキストを読み取り中…
+There is no text here	ここにテキストはありません
+Windows can't read text here: it needs a language with text recognition	Windows がテキストを読み取れません。文字認識に対応した言語が必要です
+Picture	画像
+Text copied	テキストをコピーしました
+Text not copied	テキストをコピーできませんでした
+Pick an area, a window or text, from any app	どのアプリからでも範囲、ウィンドウ、テキストを選択

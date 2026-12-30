@@ -382,6 +382,13 @@ impl Painter<'_> {
         unsafe { self.ctx.PushAxisAlignedClip(&d2d_rect(r), D2D1_ANTIALIAS_MODE_PER_PRIMITIVE) }
     }
 
+    /// Nothing is drawn in `r` any more: what lies below shows.
+    pub fn erase(&mut self, r: RectF) {
+        self.push_clip(r);
+        unsafe { self.ctx.Clear(Some(&D2D1_COLOR_F::default())) };
+        self.pop_clip();
+    }
+
     pub fn pop_clip(&mut self) {
         unsafe { self.ctx.PopAxisAlignedClip() }
     }
@@ -873,10 +880,31 @@ pub mod shot {
     }
 
     fn keep(name: &str, w: u32, h: u32, back: Rgba, f: impl FnOnce(&mut Painter)) {
+        speak();
+        write(name, w, h, &drawn(&device(), (w * SCALE, h * SCALE), SCALE as f32, (0, 0), back, f));
+    }
+
+    /// Two surfaces, one over the other as Windows shows them.
+    pub fn layered(name: &str, w: u32, h: u32, below: impl FnOnce(&mut Painter), above: impl FnOnce(&mut Painter)) {
+        speak();
+        let (dev, size) = (device(), (w * SCALE, h * SCALE));
+        let mut px = drawn(&dev, size, SCALE as f32, (0, 0), Rgba(0xFF, 0xFF, 0xFF, 0xFF), below);
+        let top = drawn(&dev, size, SCALE as f32, (0, 0), Rgba(0, 0, 0, 0), above);
+        for (a, b) in px.chunks_exact_mut(4).zip(top.chunks_exact(4)) {
+            for c in 0..4 {
+                a[c] = b[c].saturating_add((u16::from(a[c]) * u16::from(255 - b[3]) / 255) as u8);
+            }
+        }
+        write(name, w, h, &px);
+    }
+
+    fn speak() {
         if let Ok(lang) = std::env::var("NP_LANG") {
             crate::i18n::apply(&lang);
         }
-        let px = drawn(&device(), (w * SCALE, h * SCALE), SCALE as f32, (0, 0), back, f);
+    }
+
+    fn write(name: &str, w: u32, h: u32, px: &[u8]) {
         if let Some(dir) = std::env::var_os("NP_SHOTS") {
             std::fs::write(std::path::Path::new(&dir).join(format!("{name}-{}x{}.raw", w * SCALE, h * SCALE)), px).unwrap();
         }

@@ -48,7 +48,7 @@ use crate::render::device::RenderDevice;
 use crate::render::island::IslandVisual;
 use crate::search::panel::SearchAction;
 use crate::taskbar::{self, clock};
-use crate::tools::{self, News, capture, picker::{self, Picked, Picker}};
+use crate::tools::{self, News, Take, capture, ocr, picker::{self, Picked, Picker}};
 use crate::ui::hit::{Action, HitRegion, drag_action, drag_out, hit_test, is_typing_box};
 use crate::ui::painter::{Align, Painter, TextCache, TextStyle, draw_on};
 use crate::ui::tabs::{TAB_ROW_HEIGHT, TabWheel, draw_tabs, draw_update, step_tab, tab_dot_rect};
@@ -265,7 +265,7 @@ pub struct App {
     preview: Option<Preview>,
     picker: Option<Picker>,
     /// The screenshot waiting for the island to close is of the whole screen.
-    shot_whole: bool,
+    shot_of: Take,
     /// The wallpaper section a new picture comes from every day.
     daily_from: Option<crate::wallpaper::sources::Section>,
     /// The calendar was opened for want of music, not picked.
@@ -738,7 +738,7 @@ impl App {
             refused: Refused::default(),
             preview: None,
             picker: None,
-            shot_whole: false,
+            shot_of: Take::Area,
             daily_from: None,
             stood_in: false,
             tray,
@@ -904,7 +904,8 @@ impl App {
     }
 
     /// The screenshot key, or the Tools tab once the island has closed.
-    fn take_shot(&mut self, whole: bool) {
+    fn take_shot(&mut self, of: Take) {
+        let whole = of == Take::Screen;
         // Pressed again: never mind.
         if self.picker.take().is_some() {
             return;
@@ -922,14 +923,32 @@ impl App {
             log::debug(&format!("screenshot failed: {e}"));
             self.note(tools::panel::GLYPH_TROUBLE, tr("No screenshot"), tr("Windows didn't allow it just now"));
         }
+        if of == Take::Words {
+            self.on_picker(picker::Signal::Switch, LPARAM(0));
+        }
     }
 
     fn on_picker(&mut self, s: picker::Signal, lparam: LPARAM) {
         let Some(p) = &mut self.picker else { return };
-        let Some(end) = p.on_signal(s, lparam, &self.dev, &self.text, self.cfg.current.active_theme()) else { return };
+        let end = p.on_signal(s, lparam, &self.dev, &self.text, self.cfg.current.active_theme());
+        if let Some((shot, screens)) = p.wants_reading() {
+            ocr::read(shot, screens, self.tx.clone());
+        }
+        let Some(end) = end else { return };
         self.picker = None;
-        if let Picked::Part(shot) = end {
-            capture::save(shot, self.tx.clone());
+        match end {
+            Picked::Nothing => {}
+            Picked::Part(shot) => capture::save(shot, self.tx.clone()),
+            Picked::Text(t) => {
+                use crate::clipboard::watch::{Payload, write};
+                match write(self.hwnd(), Payload::Text(&t), false) {
+                    Ok(()) => self.note(tools::panel::GLYPH_TEXT, tr("Text copied"), t.lines().next().unwrap_or_default()),
+                    Err(e) => {
+                        log::debug(&format!("text copy failed: {e}"));
+                        self.note(tools::panel::GLYPH_TROUBLE, tr("Text not copied"), tr("Windows didn't allow it just now"));
+                    }
+                }
+            }
         }
     }
 
@@ -958,6 +977,11 @@ impl App {
             News::Shot(Err(e)) => {
                 log::debug(&format!("screenshot not kept: {e}"));
                 self.note(tools::panel::GLYPH_TROUBLE, tr("No screenshot"), tr("It couldn't be saved"));
+            }
+            News::Read(lines) => {
+                if let Some(p) = &mut self.picker {
+                    p.on_read(lines.clone(), &self.dev, &self.text, self.cfg.current.active_theme());
+                }
             }
             News::Shots(_) | News::Progress { .. } | News::Converted { .. } => {}
         }
@@ -1900,9 +1924,9 @@ impl App {
                 self.on_shelf(&n);
                 self.route_to_panels(&AppEvent::Shelf(n));
             }
-            AppEvent::Screenshot { whole } => {
+            AppEvent::Screenshot(of) => {
                 self.collapse();
-                self.shot_whole = whole;
+                self.shot_of = of;
                 unsafe {
                     SetTimer(Some(self.hwnd()), TIMER_SHOT, SHOT_WAIT_MS, None);
                 }
@@ -2776,7 +2800,7 @@ impl App {
                 unsafe {
                     let _ = KillTimer(Some(self.hwnd()), TIMER_SHOT);
                 }
-                self.take_shot(self.shot_whole);
+                self.take_shot(self.shot_of);
                 Some(LRESULT(0))
             }
             WM_TIMER if wparam.0 == TIMER_PREVIEW => {
@@ -2788,7 +2812,7 @@ impl App {
             WM_HOTKEY => {
                 match Job::from_id(wparam.0) {
                     Some(Job::Search) if self.picker.is_none() => self.toggle_search(),
-                    Some(Job::Screenshot) => self.take_shot(false),
+                    Some(Job::Screenshot) => self.take_shot(Take::Area),
                     Some(Job::ToggleIsland) if self.picker.is_none() => self.toggle_island(),
                     _ => {}
                 }

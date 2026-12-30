@@ -387,7 +387,6 @@ Pause notch	नॉच रोकें
 Paused	रुका हुआ
 Permission wasn't given	अनुमति नहीं दी गई
 Photos	फ़ोटो
-Pick an area or a window, from any app	किसी भी ऐप से क्षेत्र या विंडो चुनें
 Pin to taskbar	टास्कबार पर पिन करें
 Pinned items are always kept	पिन किए गए आइटम हमेशा रखे जाते हैं
 PixelPerch Settings	PixelPerch सेटिंग्स
@@ -877,3 +876,11 @@ Scan the code with the camera	कैमरे से कोड स्कैन �
 Accept the file on the phone	फ़ोन पर फ़ाइल स्वीकार करें
 Both on the same network	दोनों एक ही नेटवर्क पर
 A button on the shelf and when you drag files. It uses Quick Share.	शेल्फ़ पर और फ़ाइलें खींचते समय एक बटन। Quick Share का इस्तेमाल करता है।
+Drag over the text to copy  ·  Enter copies it all  ·  Esc	कॉपी करने के लिए टेक्स्ट पर खींचें  ·  Enter: सब कॉपी  ·  Esc
+Reading the text…	टेक्स्ट पढ़ा जा रहा है…
+There is no text here	यहाँ कोई टेक्स्ट नहीं है
+Windows can't read text here: it needs a language with text recognition	Windows यहाँ टेक्स्ट नहीं पढ़ सकता: टेक्स्ट पहचान वाली भाषा चाहिए
+Picture	तस्वीर
+Text copied	टेक्स्ट कॉपी हुआ
+Text not copied	टेक्स्ट कॉपी नहीं हुआ
+Pick an area, a window or text, from any app	किसी भी ऐप से क्षेत्र, विंडो या टेक्स्ट चुनें

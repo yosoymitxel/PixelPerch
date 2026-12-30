@@ -387,7 +387,6 @@ Pause notch	暂停刘海
 Paused	已暂停
 Permission wasn't given	未获得许可
 Photos	照片
-Pick an area or a window, from any app	在任何应用中选择区域或窗口
 Pin to taskbar	固定到任务栏
 Pinned items are always kept	已固定的项目始终保留
 PixelPerch Settings	PixelPerch 设置
@@ -877,3 +876,11 @@ Scan the code with the camera	用相机扫描二维码
 Accept the file on the phone	在手机上接受文件
 Both on the same network	两者在同一网络
 A button on the shelf and when you drag files. It uses Quick Share.	文件架上和拖动文件时的按钮。使用 Quick Share。
+Drag over the text to copy  ·  Enter copies it all  ·  Esc	拖动选择要复制的文本  ·  Enter 复制全部  ·  Esc
+Reading the text…	正在读取文本…
+There is no text here	这里没有文本
+Windows can't read text here: it needs a language with text recognition	Windows 无法读取文本：需要支持文本识别的语言
+Picture	图片
+Text copied	文本已复制
+Text not copied	文本未复制
+Pick an area, a window or text, from any app	在任何应用中选择区域、窗口或文本

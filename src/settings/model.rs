@@ -578,7 +578,7 @@ pub fn pages() -> Vec<Page> {
                     ).apart(),
                     row(
                         k!("Screenshot key"),
-                        k!("Pick an area or a window, from any app"),
+                        k!("Pick an area, a window or text, from any app"),
                         Control::Choice {
                             table: "screenshots",
                             key: "key",

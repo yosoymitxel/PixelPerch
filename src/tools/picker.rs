@@ -1,20 +1,22 @@
 //! Picking what a screenshot shows: the screen stands still and dark, and
 //! the part under the pointer (a window, or the area dragged) is bright.
+//! Or the words on it are read, to mark and copy some.
 
-use std::sync::Once;
+use std::sync::{Arc, Once};
 
 use windows::Win32::Foundation::{HWND, LPARAM, LRESULT, POINT, WPARAM};
 use windows::Win32::System::LibraryLoader::GetModuleHandleW;
-use windows::Win32::UI::Input::KeyboardAndMouse::{SetFocus, VK_ESCAPE, VK_RETURN};
+use windows::Win32::UI::Input::KeyboardAndMouse::{GetKeyState, SetFocus, VK_A, VK_C, VK_CONTROL, VK_ESCAPE, VK_RETURN, VK_T};
 use windows::Win32::UI::WindowsAndMessaging::{
-    CreateWindowExW, DefWindowProcW, DestroyWindow, GWLP_USERDATA, GetCursorPos, GetForegroundWindow, GetWindowLongPtrW, HWND_TOPMOST, IDC_CROSS, LoadCursorW,
-    PostMessageW, RegisterClassExW, SWP_SHOWWINDOW, SetForegroundWindow, SetWindowLongPtrW, SetWindowPos, WA_INACTIVE, WM_ACTIVATE, WM_KEYDOWN, WM_LBUTTONDOWN,
+    CreateWindowExW, DefWindowProcW, DestroyWindow, GCLP_HCURSOR, GWLP_USERDATA, GetCursorPos, GetForegroundWindow, GetWindowLongPtrW, HWND_TOPMOST, IDC_CROSS, IDC_IBEAM, LoadCursorW,
+    PostMessageW, RegisterClassExW, SWP_SHOWWINDOW, SetClassLongPtrW, SetForegroundWindow, SetWindowLongPtrW, SetWindowPos, WA_INACTIVE, WM_ACTIVATE, WM_KEYDOWN, WM_LBUTTONDOWN,
     WM_LBUTTONUP, WM_MOUSEMOVE, WM_RBUTTONUP, WNDCLASSEXW, WS_EX_NOREDIRECTIONBITMAP, WS_EX_TOOLWINDOW, WS_EX_TOPMOST, WS_POPUP,
 };
 use windows::core::{PCWSTR, Result, w};
 
 use super::capture::{Shot, windows as open_windows};
-use super::shade::{Look, Shade};
+use super::shade::{Hint, Look, Shade, switch};
+use super::words::{self, Word, Words};
 use crate::config::Theme;
 use crate::events::WM_APP_PICKER;
 use crate::layout::{RectF, RectI};
@@ -35,11 +37,16 @@ pub enum Signal {
     Up,
     Everything,
     Cancel,
+    /// Between a picture and its words.
+    Switch,
+    Copy,
+    MarkAll,
 }
 
 impl Signal {
     pub fn from_id(id: usize) -> Option<Signal> {
-        [Signal::Move, Signal::Down, Signal::Up, Signal::Everything, Signal::Cancel].into_iter().find(|s| *s as usize == id)
+        use Signal::*;
+        [Move, Down, Up, Everything, Cancel, Switch, Copy, MarkAll].into_iter().find(|s| *s as usize == id)
     }
 }
 
@@ -47,6 +54,23 @@ impl Signal {
 pub enum Picked {
     Nothing,
     Part(Shot),
+    Text(String),
+}
+
+/// The words of the picture.
+enum Page {
+    Unread,
+    Asked,
+    Read(Words),
+    Failed,
+}
+
+/// What was pressed and does something once let go.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Button {
+    /// To a picture (false) or its words.
+    Switch(bool),
+    Menu(words::Press),
 }
 
 /// What would be taken with the pointer at `at`, pressed at `from`.
@@ -82,6 +106,12 @@ unsafe extern "system" fn wndproc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) 
         WM_RBUTTONUP => Some(Signal::Cancel),
         WM_KEYDOWN if wp.0 as u16 == VK_ESCAPE.0 => Some(Signal::Cancel),
         WM_KEYDOWN if wp.0 as u16 == VK_RETURN.0 => Some(Signal::Everything),
+        WM_KEYDOWN if wp.0 as u16 == VK_T.0 => Some(Signal::Switch),
+        WM_KEYDOWN if unsafe { GetKeyState(VK_CONTROL.0.into()) } < 0 => match wp.0 as u16 {
+            c if c == VK_C.0 => Some(Signal::Copy),
+            a if a == VK_A.0 => Some(Signal::MarkAll),
+            _ => None,
+        },
         // Another window came to the front.
         WM_ACTIVATE if wp.0 as u32 & 0xFFFF == WA_INACTIVE => Some(Signal::Cancel),
         _ => None,
@@ -99,12 +129,18 @@ unsafe extern "system" fn wndproc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) 
 pub struct Picker {
     hwnd: HWND,
     shade: Shade,
-    shot: Shot,
+    shot: Arc<Shot>,
     windows: Vec<RectI>,
     screens: Vec<MonitorInfo>,
     from: Option<(i32, i32)>,
     at: (i32, i32),
     shown: Option<Look>,
+    /// Its words are marked, not an area.
+    of_words: bool,
+    page: Page,
+    /// The words have to be drawn again.
+    stale: bool,
+    pressed: Option<Button>,
     /// The window that had the keyboard before.
     prev: HWND,
 }
@@ -129,7 +165,8 @@ impl Picker {
             let prev = GetForegroundWindow();
             // From here on dropping it destroys the window.
             let mut p =
-                Picker { hwnd, shade, shot, windows, screens, from: None, at: (pt.x, pt.y), shown: None, prev };
+                Picker { hwnd, shade, shot: Arc::new(shot), windows, screens, from: None, at: (pt.x, pt.y), shown: None, of_words: false, page: Page::Unread, stale: false, pressed: None, prev };
+            p.point_with(false);
             p.draw(dev, text, theme)?;
             SetWindowPos(hwnd, Some(HWND_TOPMOST), all.left, all.top, w, h, SWP_SHOWWINDOW)?;
             let _ = SetForegroundWindow(hwnd);
@@ -147,11 +184,49 @@ impl Picker {
 
     /// `Some` once something (or nothing) was picked.
     pub fn on_signal(&mut self, s: Signal, lp: LPARAM, dev: &RenderDevice, text: &TextCache, theme: &Theme) -> Option<Picked> {
-        let here = ((lp.0 & 0xFFFF) as i16 as i32 + self.shot.at.left, ((lp.0 >> 16) & 0xFFFF) as i16 as i32 + self.shot.at.top);
+        let (x, y) = ((lp.0 & 0xFFFF) as i16 as i32, ((lp.0 >> 16) & 0xFFFF) as i16 as i32);
+        let here = (x + self.shot.at.left, y + self.shot.at.top);
+        let (x, y) = (x as f32, y as f32);
         match s {
             Signal::Cancel => return Some(Picked::Nothing),
+            Signal::Switch => self.switch(),
+            Signal::Everything | Signal::Copy if self.of_words => {
+                if let Some(t) = self.copied() {
+                    return Some(t);
+                }
+            }
+            Signal::Copy => {}
+            Signal::MarkAll => self.mark_all(),
             Signal::Everything => return self.take(self.shot.at),
-            Signal::Down => (self.from, self.at) = (Some(here), here),
+            Signal::Down => {
+                self.at = here;
+                self.pressed = self.button_at(x, y);
+                let scale = self.screen().1;
+                match &mut self.page {
+                    _ if self.pressed.is_some() => {}
+                    Page::Read(words) if self.of_words => {
+                        words.down(x, y, scale);
+                        self.stale = true;
+                    }
+                    _ if self.of_words => {}
+                    _ => self.from = Some(here),
+                }
+            }
+            Signal::Up if self.pressed.is_some() => {
+                let pressed = self.pressed.take();
+                match pressed.filter(|b| self.button_at(x, y) == Some(*b)) {
+                    Some(Button::Switch(to)) if to != self.of_words => self.switch(),
+                    Some(Button::Menu(words::Press::All)) => self.mark_all(),
+                    Some(Button::Menu(words::Press::Copy)) => return self.copied(),
+                    Some(Button::Switch(_)) | None => {}
+                }
+            }
+            Signal::Up if self.of_words => {
+                if let Page::Read(words) = &mut self.page {
+                    words.up();
+                    self.stale = true;
+                }
+            }
             // Pressed before the picker was there: not meant for it.
             Signal::Up if self.from.is_none() => {}
             Signal::Up => {
@@ -164,6 +239,10 @@ impl Picker {
                 if unsafe { GetCursorPos(&mut pt) }.is_ok() {
                     self.at = (pt.x, pt.y);
                 }
+                let (x, y) = ((self.at.0 - self.shot.at.left) as f32, (self.at.1 - self.shot.at.top) as f32);
+                if let Page::Read(words) = &mut self.page {
+                    self.stale |= self.of_words && words.moved(x, y);
+                }
             }
         }
         if let Err(e) = self.draw(dev, text, theme) {
@@ -172,16 +251,105 @@ impl Picker {
         None
     }
 
+    /// The picture and its screens, once, when its words are wanted.
+    pub fn wants_reading(&mut self) -> Option<(Arc<Shot>, Vec<RectI>)> {
+        if !self.of_words || !matches!(self.page, Page::Unread) {
+            return None;
+        }
+        self.page = Page::Asked;
+        Some((self.shot.clone(), self.screens.iter().map(|m| m.rect).collect()))
+    }
+
+    pub fn on_read(&mut self, lines: std::result::Result<Vec<Vec<Word>>, String>, dev: &RenderDevice, text: &TextCache, theme: &Theme) {
+        self.page = lines.map_or_else(
+            |e| {
+                crate::log::debug(&format!("text not read: {e}"));
+                Page::Failed
+            },
+            |l| Page::Read(Words::new(l)),
+        );
+        self.stale = true;
+        if let Err(e) = self.draw(dev, text, theme) {
+            crate::log::debug(&format!("picker redraw failed: {e}"));
+        }
+    }
+
+    fn switch(&mut self) {
+        self.of_words = !self.of_words;
+        (self.from, self.stale) = (None, true);
+        self.point_with(self.of_words);
+    }
+
+    /// A cross for areas, a bar for text.
+    fn point_with(&self, bar: bool) {
+        unsafe {
+            let cursor = LoadCursorW(None, if bar { IDC_IBEAM } else { IDC_CROSS }).unwrap_or_default();
+            SetClassLongPtrW(self.hwnd, GCLP_HCURSOR, cursor.0 as isize);
+        }
+    }
+
+    fn mark_all(&mut self) {
+        if let Page::Read(words) = &mut self.page {
+            words.mark_all();
+            self.stale = true;
+        }
+    }
+
+    fn copied(&self) -> Option<Picked> {
+        match &self.page {
+            Page::Read(words) if !words.is_empty() => Some(Picked::Text(words.text())),
+            _ => None,
+        }
+    }
+
+    /// The button at a point of the window.
+    fn button_at(&self, x: f32, y: f32) -> Option<Button> {
+        if let Page::Read(words) = &self.page
+            && self.of_words
+            && let Some(p) = words.press_at(x, y)
+        {
+            return Some(Button::Menu(p));
+        }
+        self.hint()?;
+        let (screen, scale) = self.screen();
+        switch(screen, scale).iter().position(|r| r.contains(x, y)).map(|half| Button::Switch(half == 1))
+    }
+
+    fn hint(&self) -> Option<Hint> {
+        match &self.page {
+            _ if !self.of_words => self.from.is_none().then_some(Hint::Area),
+            Page::Unread | Page::Asked => Some(Hint::Reading),
+            Page::Failed => Some(Hint::NoReader),
+            Page::Read(words) if words.is_empty() => Some(Hint::NoWords),
+            Page::Read(words) => (!words.is_marked()).then_some(Hint::Words),
+        }
+    }
+
+    fn local(&self, r: RectI) -> RectF {
+        let all = self.shot.at;
+        RectF { x: (r.left - all.left) as f32, y: (r.top - all.top) as f32, w: r.width() as f32, h: r.height() as f32 }
+    }
+
+    /// The screen the pointer is on, and its scale.
+    fn screen(&self) -> (RectF, f32) {
+        let on = self.screens.iter().find(|m| m.rect.contains(self.at.0, self.at.1));
+        on.map_or((self.local(self.shot.at), 1.0), |m| (self.local(m.rect), m.scale))
+    }
+
     fn take(&self, r: RectI) -> Option<Picked> {
         Some(self.shot.cut(r).map_or(Picked::Nothing, Picked::Part))
     }
 
     fn draw(&mut self, dev: &RenderDevice, text: &TextCache, theme: &Theme) -> Result<()> {
-        let all = self.shot.at;
-        let local = |r: RectI| RectF { x: (r.left - all.left) as f32, y: (r.top - all.top) as f32, w: r.width() as f32, h: r.height() as f32 };
-        let screen = self.screens.iter().find(|m| m.rect.contains(self.at.0, self.at.1));
-        let (scale, screen) = screen.map_or((1.0, all), |m| (m.scale, m.rect));
-        let look = Look { part: local(self.part()), screen: local(screen), scale, hint: self.from.is_none() };
+        let (screen, scale) = self.screen();
+        let part = if self.of_words { self.shot.at } else { self.part() };
+        let look = Look { part: self.local(part), screen, scale, words: self.of_words, hint: self.hint() };
+        if std::mem::take(&mut self.stale) && self.of_words {
+            let screens: Vec<(RectF, f32)> = self.screens.iter().map(|m| (self.local(m.rect), m.scale)).collect();
+            if let Page::Read(words) = &mut self.page {
+                self.shade.show_words(words, &screens, dev, text, theme)?;
+            }
+        }
         if self.shown != Some(look) {
             self.shown = None;
             self.shade.show(&look, dev, text, theme)?;
@@ -235,6 +403,7 @@ mod tests {
     #[test]
     fn signals_come_back_from_their_numbers() {
         assert_eq!(Signal::from_id(Signal::Up as usize), Some(Signal::Up));
+        assert_eq!(Signal::from_id(Signal::MarkAll as usize), Some(Signal::MarkAll));
         assert_eq!(Signal::from_id(0), None);
     }
 

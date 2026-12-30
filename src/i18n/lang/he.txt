@@ -431,7 +431,6 @@ Pause notch	השהה את האי
 Paused	מושהה
 Permission wasn't given	ההרשאה לא ניתנה
 Photos	תמונות
-Pick an area or a window, from any app	בחר אזור או חלון, מכל יישום
 Pin to taskbar	הצמד לשורת המשימות
 Pinned	מוצמד
 Pinned items are always kept	פריטים מוצמדים נשמרים תמיד
@@ -878,3 +877,11 @@ Scan the code with the camera	יש לסרוק את הקוד במצלמה
 Accept the file on the phone	יש לאשר את הקובץ בטלפון
 Both on the same network	שניהם באותה רשת
 A button on the shelf and when you drag files. It uses Quick Share.	כפתור במדף ובעת גרירת קבצים. משתמש ב-Quick Share.
+Drag over the text to copy  ·  Enter copies it all  ·  Esc	יש לגרור על הטקסט להעתקה  ·  Enter מעתיק הכול  ·  Esc
+Reading the text…	קורא את הטקסט…
+There is no text here	אין כאן טקסט
+Windows can't read text here: it needs a language with text recognition	Windows לא יכול לקרוא כאן טקסט: נדרשת שפה עם זיהוי טקסט
+Picture	תמונה
+Text copied	הטקסט הועתק
+Text not copied	הטקסט לא הועתק
+Pick an area, a window or text, from any app	בחירת אזור, חלון או טקסט, מכל אפליקציה

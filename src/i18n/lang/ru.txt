@@ -387,7 +387,6 @@ Pause notch	Приостановить вырез
 Paused	Пауза
 Permission wasn't given	Разрешение не получено
 Photos	Фотографии
-Pick an area or a window, from any app	Выберите область или окно в любом приложении
 Pin to taskbar	Закрепить на панели задач
 Pinned items are always kept	Закрепленные элементы сохраняются всегда
 PixelPerch Settings	Параметры PixelPerch
@@ -877,3 +876,11 @@ Scan the code with the camera	Отсканируйте код камерой
 Accept the file on the phone	Примите файл на телефоне
 Both on the same network	Оба в одной сети
 A button on the shelf and when you drag files. It uses Quick Share.	Кнопка на полке и при перетаскивании файлов. Использует Quick Share.
+Drag over the text to copy  ·  Enter copies it all  ·  Esc	Выделите текст для копирования  ·  Enter — весь текст  ·  Esc
+Reading the text…	Чтение текста…
+There is no text here	Здесь нет текста
+Windows can't read text here: it needs a language with text recognition	Windows не может прочитать текст: нужен язык с распознаванием текста
+Picture	Снимок
+Text copied	Текст скопирован
+Text not copied	Текст не скопирован
+Pick an area, a window or text, from any app	Область, окно или текст из любого приложения

@@ -9,7 +9,7 @@ use windows::Win32::Graphics::Direct2D::ID2D1Bitmap1;
 use super::capture::{self, SHOWN};
 use super::convert::{self, Kind, Outcome, To};
 use super::documents::{self, Engine};
-use super::{News, choose, libre};
+use super::{News, Take, choose, libre};
 use crate::config::Rgba;
 use crate::controls::system;
 use crate::events::AppEvent;
@@ -34,20 +34,17 @@ const CHIP_PAD: f32 = 13.0;
 const TILE_ALPHA: u8 = 0x12;
 const BUTTON_ALPHA: u8 = 0x1C;
 
-const GLYPH_AREA: char = '\u{EF20}';
-const GLYPH_SCREEN: char = '\u{E7F4}';
 const GLYPH_FOLDER: char = '\u{E838}';
 const GLYPH_FILES: char = '\u{E896}';
 const GLYPH_CLOSE: char = '\u{E711}';
 const GLYPH_DONE: char = '\u{E73E}';
 pub const GLYPH_SHOT: char = '\u{E722}';
+pub const GLYPH_TEXT: char = '\u{E8D2}';
 pub const GLYPH_TROUBLE: char = '\u{E783}';
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum ToolAction {
-    /// A screenshot of an area or window, or of the whole screen.
-    Area,
-    Screen,
+    Take(Take),
     OpenShot(usize),
     /// The folder the screenshots are in.
     Folder,
@@ -203,9 +200,16 @@ impl ToolsPanel {
         p.text(&self.key, RectF { h: HEAD, w: inner.w - 28.0, ..inner }, &st);
         corner(p, r, GLYPH_FOLDER, 13.0, ToolAction::Folder, hits);
         let y = inner.y + HEAD + 8.0;
-        let w = (inner.w - GAP) / 2.0;
-        button(p, RectF { x: inner.x, y, w, h: BUTTON_H }, Some(GLYPH_AREA), tr("Area"), ToolAction::Area, hits);
-        button(p, RectF { x: inner.x + w + GAP, y, w, h: BUTTON_H }, Some(GLYPH_SCREEN), tr("Screen"), ToolAction::Screen, hits);
+        let takes = [(tr("Area"), Take::Area), (tr("Screen"), Take::Screen), (tr("Text"), Take::Words)];
+        // The room left over is shared: longer words get wider buttons.
+        let st = TextStyle { size: 12.5, weight: 600, ..TextStyle::default() };
+        let words = takes.map(|(label, _)| p.text_width(label, &st).ceil());
+        let spare = (inner.w - 2.0 * GAP - words.iter().sum::<f32>()) / 3.0;
+        let mut x = inner.x;
+        for ((label, take), w) in takes.into_iter().zip(words) {
+            button(p, RectF { x, y, w: w + spare, h: BUTTON_H }, None, label, ToolAction::Take(take), hits);
+            x += w + spare + GAP;
+        }
         let row = RectF { y: y + BUTTON_H + 10.0, h: inner.y + inner.h - y - BUTTON_H - 10.0, ..inner };
         if self.shots.is_empty() {
             let st = TextStyle { size: 12.0, align: Align::Center, ..st };
@@ -354,8 +358,7 @@ impl Panel for ToolsPanel {
     fn on_action(&mut self, a: &Action, ctx: &mut Ctx) -> bool {
         let Action::Tool(a) = a else { return false };
         match a {
-            ToolAction::Area => ctx.tx.send(AppEvent::Screenshot { whole: false }),
-            ToolAction::Screen => ctx.tx.send(AppEvent::Screenshot { whole: true }),
+            ToolAction::Take(of) => ctx.tx.send(AppEvent::Screenshot(*of)),
             ToolAction::OpenShot(i) => {
                 if let Some((file, ..)) = self.shots.get(*i) {
                     system::open(&file.to_string_lossy());
@@ -397,7 +400,7 @@ impl Panel for ToolsPanel {
     fn on_event(&mut self, e: &AppEvent, ctx: &mut Ctx) -> bool {
         let AppEvent::Tool(news) = e else { return false };
         match news {
-            News::DragIn => false,
+            News::DragIn | News::Read(_) => false,
             News::Files(files) => {
                 self.take_files(files);
                 true

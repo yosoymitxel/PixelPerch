@@ -8,6 +8,8 @@ Esta rama es PixelPerch con estos arreglos y funciones encima:
 - La rueda cambia volumen y brillo ([#449](https://github.com/Rover1218/PixelPerch/pull/449), de enigmacpp).
 - La pestaña IA muestra cuánto se usó del plan de Claude.
 - Los archivos se envían al celular con Quick Share, sin instalar nada en él (de [Notch](https://github.com/Leozz18/notch), de Leozz18).
+- La captura también marca y copia el texto que se ve en la pantalla, con el lector que trae Windows (parte de
+  [#324](https://github.com/Rover1218/PixelPerch/pull/324), de th3Sisyphus).
 
 Para actualizar, abrí `actualizar.cmd`. Hace falta Git, Rust y las herramientas
 de C++ de Visual Studio. Con `-Probar` hace todo menos instalar.

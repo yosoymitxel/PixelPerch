@@ -387,7 +387,6 @@ Pause notch	Notch pausieren
 Paused	Pausiert
 Permission wasn't given	Keine Erlaubnis erteilt
 Photos	Fotos
-Pick an area or a window, from any app	Bereich oder Fenster wählen, aus jeder App
 Pin to taskbar	An Taskleiste anheften
 Pinned items are always kept	Angeheftete Elemente bleiben immer erhalten
 PixelPerch Settings	PixelPerch-Einstellungen
@@ -877,3 +876,11 @@ Scan the code with the camera	Scanne den Code mit der Kamera
 Accept the file on the phone	Nimm die Datei auf dem Handy an
 Both on the same network	Beide im selben Netzwerk
 A button on the shelf and when you drag files. It uses Quick Share.	Ein Knopf in der Ablage und beim Ziehen von Dateien. Nutzt Quick Share.
+Drag over the text to copy  ·  Enter copies it all  ·  Esc	Über den Text zum Kopieren ziehen  ·  Eingabe kopiert alles  ·  Esc
+Reading the text…	Text wird gelesen…
+There is no text here	Hier ist kein Text
+Windows can't read text here: it needs a language with text recognition	Windows kann hier keinen Text lesen: Es braucht eine Sprache mit Texterkennung
+Picture	Bild
+Text copied	Text kopiert
+Text not copied	Text nicht kopiert
+Pick an area, a window or text, from any app	Bereich, Fenster oder Text wählen, aus jeder App

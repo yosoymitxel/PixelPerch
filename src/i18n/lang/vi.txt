@@ -390,7 +390,6 @@ Pause notch	Tạm dừng notch
 Paused	Đã tạm dừng
 Permission wasn't given	Chưa được cấp quyền
 Photos	Ảnh
-Pick an area or a window, from any app	Chọn một vùng hoặc cửa sổ, từ bất kỳ ứng dụng nào
 Pin to taskbar	Ghim vào thanh tác vụ
 Pinned items are always kept	Các mục đã ghim luôn được giữ lại
 PixelPerch Settings	Cài đặt PixelPerch
@@ -877,3 +876,11 @@ Scan the code with the camera	Quét mã bằng camera
 Accept the file on the phone	Chấp nhận tệp trên điện thoại
 Both on the same network	Cả hai cùng một mạng
 A button on the shelf and when you drag files. It uses Quick Share.	Một nút trên ngăn tệp và khi bạn kéo tệp. Dùng Quick Share.
+Drag over the text to copy  ·  Enter copies it all  ·  Esc	Kéo qua văn bản cần sao chép  ·  Enter sao chép tất cả  ·  Esc
+Reading the text…	Đang đọc văn bản…
+There is no text here	Không có văn bản ở đây
+Windows can't read text here: it needs a language with text recognition	Windows không đọc được văn bản ở đây: cần một ngôn ngữ có nhận dạng văn bản
+Picture	Ảnh
+Text copied	Đã sao chép văn bản
+Text not copied	Chưa sao chép văn bản
+Pick an area, a window or text, from any app	Chọn một vùng, cửa sổ hoặc văn bản, từ mọi ứng dụng

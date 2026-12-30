@@ -406,7 +406,6 @@ Pause notch	Çentiği duraklat
 Paused	Duraklatıldı
 Permission wasn't given	İzin verilmedi
 Photos	Fotoğraflar
-Pick an area or a window, from any app	Herhangi bir uygulamadan bir alan veya pencere seçin
 Pin to taskbar	Görev çubuğuna sabitle
 Pinned items are always kept	Sabitlenen öğeler her zaman saklanır
 PixelPerch Settings	PixelPerch Ayarları
@@ -877,3 +876,11 @@ Scan the code with the camera	Kodu kamerayla tarayın
 Accept the file on the phone	Dosyayı telefonda kabul edin
 Both on the same network	İkisi de aynı ağda
 A button on the shelf and when you drag files. It uses Quick Share.	Rafta ve dosya sürüklerken bir düğme. Quick Share kullanır.
+Drag over the text to copy  ·  Enter copies it all  ·  Esc	Kopyalanacak metnin üzerinde sürükleyin  ·  Enter tümünü kopyalar  ·  Esc
+Reading the text…	Metin okunuyor…
+There is no text here	Burada metin yok
+Windows can't read text here: it needs a language with text recognition	Windows burada metin okuyamıyor: metin tanıma özellikli bir dil gerekli
+Picture	Resim
+Text copied	Metin kopyalandı
+Text not copied	Metin kopyalanmadı
+Pick an area, a window or text, from any app	Herhangi bir uygulamadan alan, pencere veya metin seçin

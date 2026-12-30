@@ -1,4 +1,4 @@
-//! The Tools tab: screenshots, and files into other formats.
+//! The Tools tab: screenshots and the words in them, and files into other formats.
 
 pub mod capture;
 pub mod choose;
@@ -6,14 +6,27 @@ pub mod convert;
 pub mod documents;
 pub mod libre;
 pub mod media;
+pub mod ocr;
 pub mod office;
 pub mod pages;
 pub mod panel;
 pub mod pdf;
 pub mod picker;
 mod shade;
+mod words;
 
 use capture::{Saved, Thumb};
+
+/// What a screenshot is taken of.
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
+pub enum Take {
+    /// An area or a window, picked by hand.
+    #[default]
+    Area,
+    /// The words in it, marked and copied.
+    Words,
+    Screen,
+}
 
 /// News from the background, the picker and drops.
 #[derive(Debug)]
@@ -26,6 +39,8 @@ pub enum News {
     Shots(Vec<Thumb>),
     /// A screenshot was taken (or why it couldn't be).
     Shot(Result<Saved, String>),
+    /// The lines of words on the screen the picker shows.
+    Read(Result<Vec<Vec<words::Word>>, String>),
     /// How far job number `job` is (0..=1).
     Progress { job: u64, part: f32 },
     Converted { job: u64, outcome: convert::Outcome },

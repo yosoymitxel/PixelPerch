@@ -849,3 +849,23 @@ Asking Claude Code…	Đang hỏi Claude Code…
 Claude Code didn't say how much is used	Claude Code không cho biết đã dùng bao nhiêu
 Session	Phiên
 Week	Tuần
+Send to phone	Gửi đến điện thoại
+With Quick Share	Bằng Quick Share
+To phone	Đến điện thoại
+Sent to the phone	Đã gửi đến điện thoại
+{} files	{} tệp
+Connecting to the phone	Đang kết nối với điện thoại
+Connecting to {}	Đang kết nối với {}
+Accept it on the phone	Hãy chấp nhận trên điện thoại
+It shows the code {}	Điện thoại hiện mã {}
+Sending: {}%	Đang gửi: {}%
+Looking for phones nearby	Đang tìm điện thoại ở gần
+Or scan the code with its camera	Hoặc quét mã bằng camera của điện thoại
+The connection to the phone was lost	Mất kết nối với điện thoại
+The phone can't take this	Điện thoại không nhận được nội dung này
+The phone said no	Điện thoại đã từ chối
+Not sent	Chưa gửi
+The phone is full	Điện thoại đã đầy
+The phone didn't answer	Điện thoại không trả lời
+A file can't be read	Không đọc được một tệp
+Folders can't be sent	Không gửi được thư mục

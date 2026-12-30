@@ -850,3 +850,23 @@ Asking Claude Code…	שואל את Claude Code…
 Claude Code didn't say how much is used	Claude Code לא אמר כמה נוצל
 Session	הפעלה
 Week	שבוע
+Send to phone	שליחה לטלפון
+With Quick Share	עם Quick Share
+To phone	לטלפון
+Sent to the phone	נשלח לטלפון
+{} files	{} קבצים
+Connecting to the phone	מתחבר לטלפון
+Connecting to {}	מתחבר אל {}
+Accept it on the phone	יש לאשר בטלפון
+It shows the code {}	מוצג בו הקוד {}
+Sending: {}%	שולח: {}%
+Looking for phones nearby	מחפש טלפונים בקרבת מקום
+Or scan the code with its camera	או סריקת הקוד עם המצלמה שלו
+The connection to the phone was lost	החיבור לטלפון אבד
+The phone can't take this	הטלפון לא יכול לקבל את זה
+The phone said no	הטלפון סירב
+Not sent	לא נשלח
+The phone is full	הטלפון מלא
+The phone didn't answer	הטלפון לא ענה
+A file can't be read	אי אפשר לקרוא קובץ
+Folders can't be sent	אי אפשר לשלוח תיקיות

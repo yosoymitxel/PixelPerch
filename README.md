@@ -248,6 +248,14 @@ the top says what dragging out does:
 - **Move**: like cut and paste. The file goes to the new folder and leaves the
   shelf.
 
+### Send files to a phone
+
+Drop files on "Send to phone", or press **To phone** on the shelf. Pick the phone, or
+scan the code with its camera, and accept on the phone. It is Android's own Quick
+Share: nothing to install there, and the files go straight through your network. PC
+and phone need to be on the same one; the PC may use a cable. Phones show up by
+themselves only when the PC has Bluetooth. Folders can't be sent.
+
 ### Convert files
 
 Open the Tools tab and choose files, or drag files onto the island and drop them
@@ -476,7 +484,8 @@ Sponsors don't decide what gets built: see [GOVERNANCE.md](GOVERNANCE.md).
 
 ## Licence
 
-[MIT](LICENSE). The logos in `res/brands` belong to their owners and are only
+[MIT](LICENSE). Sending to a phone comes from [Notch](https://github.com/Leozz18/notch)
+by Leozz18, under [its own MIT licence](src/phone/LICENSE). The logos in `res/brands` belong to their owners and are only
 used to point to their services; see
 [res/brands/LICENSE.txt](res/brands/LICENSE.txt). PixelPerch has nothing to do
 with Microsoft, Apple or any of the services it links to.

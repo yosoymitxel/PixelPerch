@@ -849,3 +849,23 @@ Asking Claude Code…	Claude Code wird gefragt…
 Claude Code didn't say how much is used	Claude Code hat nicht gesagt, wie viel verbraucht ist
 Session	Sitzung
 Week	Woche
+Send to phone	Ans Handy senden
+With Quick Share	Mit Quick Share
+To phone	Ans Handy
+Sent to the phone	Ans Handy gesendet
+{} files	{} Dateien
+Connecting to the phone	Verbinde mit dem Handy
+Connecting to {}	Verbinde mit {}
+Accept it on the phone	Nimm es auf dem Handy an
+It shows the code {}	Es zeigt den Code {}
+Sending: {}%	Senden: {}%
+Looking for phones nearby	Suche nach Handys in der Nähe
+Or scan the code with its camera	Oder scanne den Code mit seiner Kamera
+The connection to the phone was lost	Die Verbindung zum Handy ist abgebrochen
+The phone can't take this	Das Handy kann das nicht annehmen
+The phone said no	Das Handy hat abgelehnt
+Not sent	Nicht gesendet
+The phone is full	Das Handy ist voll
+The phone didn't answer	Das Handy hat nicht geantwortet
+A file can't be read	Eine Datei ist nicht lesbar
+Folders can't be sent	Ordner können nicht gesendet werden

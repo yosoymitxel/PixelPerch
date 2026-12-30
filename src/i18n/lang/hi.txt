@@ -849,3 +849,23 @@ Asking Claude Code…	Claude Code से पूछ रहे हैं…
 Claude Code didn't say how much is used	Claude Code ने नहीं बताया कि कितना इस्तेमाल हुआ
 Session	सत्र
 Week	सप्ताह
+Send to phone	फ़ोन पर भेजें
+With Quick Share	Quick Share से
+To phone	फ़ोन पर
+Sent to the phone	फ़ोन पर भेज दिया
+{} files	{} फ़ाइलें
+Connecting to the phone	फ़ोन से कनेक्ट हो रहा है
+Connecting to {}	{} से कनेक्ट हो रहा है
+Accept it on the phone	फ़ोन पर स्वीकार करें
+It shows the code {}	उस पर यह कोड दिखता है: {}
+Sending: {}%	भेज रहे हैं: {}%
+Looking for phones nearby	आस-पास के फ़ोन खोज रहे हैं
+Or scan the code with its camera	या उसके कैमरे से कोड स्कैन करें
+The connection to the phone was lost	फ़ोन से कनेक्शन टूट गया
+The phone can't take this	फ़ोन इसे नहीं ले सकता
+The phone said no	फ़ोन ने मना कर दिया
+Not sent	नहीं भेजा गया
+The phone is full	फ़ोन में जगह नहीं है
+The phone didn't answer	फ़ोन ने जवाब नहीं दिया
+A file can't be read	एक फ़ाइल पढ़ी नहीं जा सकती
+Folders can't be sent	फ़ोल्डर नहीं भेजे जा सकते

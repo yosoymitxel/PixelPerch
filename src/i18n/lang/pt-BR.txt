@@ -849,3 +849,23 @@ Asking Claude Code…	Perguntando ao Claude Code…
 Claude Code didn't say how much is used	O Claude Code não disse quanto foi usado
 Session	Sessão
 Week	Semana
+Send to phone	Enviar ao celular
+With Quick Share	Com o Quick Share
+To phone	Ao celular
+Sent to the phone	Enviado ao celular
+{} files	{} arquivos
+Connecting to the phone	Conectando ao celular
+Connecting to {}	Conectando a {}
+Accept it on the phone	Aceite no celular
+It shows the code {}	Ele mostra o código {}
+Sending: {}%	Enviando: {}%
+Looking for phones nearby	Procurando celulares por perto
+Or scan the code with its camera	Ou leia o código com a câmera dele
+The connection to the phone was lost	A conexão com o celular caiu
+The phone can't take this	O celular não pode receber isto
+The phone said no	O celular recusou
+Not sent	Não enviado
+The phone is full	O celular está cheio
+The phone didn't answer	O celular não respondeu
+A file can't be read	Não foi possível ler um arquivo
+Folders can't be sent	Não é possível enviar pastas

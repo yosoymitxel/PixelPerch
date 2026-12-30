@@ -7,12 +7,14 @@
 2 years
 3 months
 7 days
+A file can't be read
 A note before events
 A thin strip at the end of the dock
 AI
 AI apps on this PC, a website, or any program
 About this PC
 Accent colour
+Accept it on the phone
 Accessibility
 Account settings
 Activation
@@ -116,6 +118,8 @@ Compact status icons
 Connect
 Connected
 Connected, secured
+Connecting to the phone
+Connecting to {}
 Convert
 Convert files
 Converted
@@ -191,6 +195,7 @@ Folder
 Folder with 1 item
 Folder with 10,000 items or more
 Folder with {} items
+Folders can't be sent
 Follow mouse
 Fonts
 For the weather in the Widgets tab
@@ -265,6 +270,7 @@ It couldn't be started: {}
 It is in the AI tab already.
 It is in {}
 It opens PixelPerch's Start, and Win+S its Search, where chosen above
+It shows the code {}
 It starts with Windows, for this account only.
 It stays on your PC. Off in Settings, Tabs.
 Items to keep
@@ -305,6 +311,7 @@ Lock
 Lock screen
 Look for updates
 Looking for apps on this PC…
+Looking for phones nearby
 Looking outside…
 Looking…
 Looking… Windows may ask for your location first
@@ -395,6 +402,7 @@ Not converted: {} and {} more
 Not read yet
 Not saved. PixelPerch can't write to its folder: {}
 Not saved. There is a mistake in config.toml.
+Not sent
 Not set up
 Not supported on this Windows build
 Not there now
@@ -454,6 +462,7 @@ Opens or closes the island from any app
 Opens the Search tab from any app
 Opens with a click; drop files on it to delete them
 Or copy a website's link or a program's path, then press Paste link.
+Or scan the code with its camera
 Other screen
 Over maximised windows
 PC screen only
@@ -551,6 +560,9 @@ Search the web for “{}”
 Second screen only
 Secured
 Select all
+Send to phone
+Sending: {}%
+Sent to the phone
 Session
 Set up
 Setting up
@@ -640,12 +652,17 @@ The backup couldn't be saved.
 The button beside Start
 The clipboard has no link or program path.
 The closed island stays a thin line; hover it to see the music
+The connection to the phone was lost
 The dock sits in the middle of this edge
 The last ones show here
 The light square behind the icon you point at
 The link didn't answer: check the internet connection, or copy it again.
 The notch already shows the time when nothing is playing
 The one playing
+The phone can't take this
+The phone didn't answer
+The phone is full
+The phone said no
 The picture service didn't answer
 The shelf is full
 The update couldn't be put in place. Nothing has changed.
@@ -680,6 +697,7 @@ Ticked ones stay on the dock, the others go under ^
 Time's up
 Timer
 To drag out again anywhere
+To phone
 To {}  ·  {}%
 Today
 Today {} to {}
@@ -791,6 +809,7 @@ Wired
 With Auto-hide off: maximised windows fill the screen
 With Auto-hide on
 With Auto-hide on: keep the dock out while an app has an unread notification or flashes
+With Quick Share
 With more than one screen
 With the Windows key too
 Without it, right-click the island for Settings and Quit
@@ -819,6 +838,7 @@ under 1 min
 {} documents
 {} done
 {} events
+{} files
 {} files saved
 {} free
 {} h

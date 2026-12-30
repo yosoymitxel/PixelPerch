@@ -849,3 +849,23 @@ Asking Claude Code…	正在詢問 Claude Code…
 Claude Code didn't say how much is used	Claude Code 沒有提供用量
 Session	工作階段
 Week	本週
+Send to phone	傳送到手機
+With Quick Share	透過 Quick Share
+To phone	到手機
+Sent to the phone	已傳送到手機
+{} files	{} 個檔案
+Connecting to the phone	正在連線到手機
+Connecting to {}	正在連線到 {}
+Accept it on the phone	請在手機上接受
+It shows the code {}	手機顯示的代碼：{}
+Sending: {}%	正在傳送：{}%
+Looking for phones nearby	正在尋找附近的手機
+Or scan the code with its camera	或用手機相機掃描 QR 碼
+The connection to the phone was lost	與手機的連線已中斷
+The phone can't take this	手機無法接收此內容
+The phone said no	手機已拒絕
+Not sent	未傳送
+The phone is full	手機空間不足
+The phone didn't answer	手機沒有回應
+A file can't be read	有檔案無法讀取
+Folders can't be sent	無法傳送資料夾

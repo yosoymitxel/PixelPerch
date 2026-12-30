@@ -849,3 +849,23 @@ Asking Claude Code…	Claude Code'a soruluyor…
 Claude Code didn't say how much is used	Claude Code ne kadar kullanıldığını söylemedi
 Session	Oturum
 Week	Hafta
+Send to phone	Telefona gönder
+With Quick Share	Quick Share ile
+To phone	Telefona
+Sent to the phone	Telefona gönderildi
+{} files	{} dosya
+Connecting to the phone	Telefona bağlanılıyor
+Connecting to {}	Bağlanılıyor: {}
+Accept it on the phone	Telefonda kabul edin
+It shows the code {}	Gösterdiği kod: {}
+Sending: {}%	Gönderiliyor: %{}
+Looking for phones nearby	Yakındaki telefonlar aranıyor
+Or scan the code with its camera	Veya kodu kamerasıyla tarayın
+The connection to the phone was lost	Telefonla bağlantı koptu
+The phone can't take this	Telefon bunu alamıyor
+The phone said no	Telefon reddetti
+Not sent	Gönderilmedi
+The phone is full	Telefon dolu
+The phone didn't answer	Telefon yanıt vermedi
+A file can't be read	Bir dosya okunamıyor
+Folders can't be sent	Klasörler gönderilemez

@@ -1,9 +1,10 @@
 //! The File shelf: files dropped on the island wait here until they are
-//! dragged out again. Only where they are is kept (`data\shelf.json`); the
+//! dragged out again, or go to a phone. Only where they are is kept (`data\shelf.json`); the
 //! files themselves stay where they were.
 
 pub mod drop;
 pub mod panel;
+pub mod to_phone;
 
 use std::io::ErrorKind;
 use std::path::Path;
@@ -57,6 +58,8 @@ pub enum News {
     /// Those looked for, and whether they are still there.
     Looked(Vec<(String, bool)>),
     Picture { of: String, size: (u32, u32), pixels: Vec<u8> },
+    /// From files on their way to a phone.
+    Phone(crate::phone::News),
 }
 
 pub fn same(a: &str, b: &str) -> bool {

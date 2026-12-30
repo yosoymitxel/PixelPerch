@@ -849,3 +849,23 @@ Asking Claude Code…	Claude Code に確認中…
 Claude Code didn't say how much is used	Claude Code から使用量を取得できませんでした
 Session	セッション
 Week	週
+Send to phone	スマホに送る
+With Quick Share	Quick Share で送信
+To phone	スマホへ
+Sent to the phone	スマホに送りました
+{} files	{} 個のファイル
+Connecting to the phone	スマホに接続中
+Connecting to {}	{} に接続中
+Accept it on the phone	スマホで承認してください
+It shows the code {}	スマホに表示されるコード: {}
+Sending: {}%	送信中: {}%
+Looking for phones nearby	近くのスマホを探しています
+Or scan the code with its camera	またはスマホのカメラでコードを読み取ってください
+The connection to the phone was lost	スマホとの接続が切れました
+The phone can't take this	スマホがこれを受け取れません
+The phone said no	スマホで拒否されました
+Not sent	送信していません
+The phone is full	スマホの空き容量がありません
+The phone didn't answer	スマホから応答がありません
+A file can't be read	読み取れないファイルがあります
+Folders can't be sent	フォルダーは送信できません

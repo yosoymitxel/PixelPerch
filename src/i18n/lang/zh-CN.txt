@@ -849,3 +849,23 @@ Asking Claude Code…	正在询问 Claude Code…
 Claude Code didn't say how much is used	Claude Code 没有给出用量
 Session	会话
 Week	本周
+Send to phone	发送到手机
+With Quick Share	通过 Quick Share
+To phone	到手机
+Sent to the phone	已发送到手机
+{} files	{} 个文件
+Connecting to the phone	正在连接手机
+Connecting to {}	正在连接 {}
+Accept it on the phone	请在手机上接受
+It shows the code {}	手机显示的代码：{}
+Sending: {}%	正在发送：{}%
+Looking for phones nearby	正在查找附近的手机
+Or scan the code with its camera	或用手机相机扫描二维码
+The connection to the phone was lost	与手机的连接已断开
+The phone can't take this	手机无法接收此内容
+The phone said no	手机已拒绝
+Not sent	未发送
+The phone is full	手机空间不足
+The phone didn't answer	手机没有回应
+A file can't be read	有文件无法读取
+Folders can't be sent	无法发送文件夹

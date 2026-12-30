@@ -23,6 +23,7 @@ mod monitors;
 mod music;
 mod net;
 mod panels;
+mod phone;
 mod settings;
 mod shelf;
 mod setup;

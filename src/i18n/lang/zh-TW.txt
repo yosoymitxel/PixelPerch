@@ -845,3 +845,7 @@ Pin lyrics over maximised windows	在最大化的視窗上方固定歌詞
 Keep closed-island lyrics visible instead of shrinking to a thin line	靈動島收起後仍會顯示歌詞，不會縮成一條細線
 Stay visible on notifications	有通知時保持顯示
 With Auto-hide on: keep the dock out while an app has an unread notification or flashes	開啟自動隱藏時：只要應用程式有未讀通知或正在閃爍，就保持 Dock 可見
+Asking Claude Code…	正在詢問 Claude Code…
+Claude Code didn't say how much is used	Claude Code 沒有提供用量
+Session	工作階段
+Week	本週

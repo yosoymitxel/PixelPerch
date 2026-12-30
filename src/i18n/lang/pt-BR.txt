@@ -845,3 +845,7 @@ Pin lyrics over maximised windows	Fixar a letra sobre janelas maximizadas
 Keep closed-island lyrics visible instead of shrinking to a thin line	A ilha fechada continua mostrando a letra em vez de se reduzir a uma linha fina
 Stay visible on notifications	Manter visível com notificações
 With Auto-hide on: keep the dock out while an app has an unread notification or flashes	Com Ocultar automaticamente ativado: mantém o dock visível enquanto um aplicativo tiver notificações não lidas ou piscar
+Asking Claude Code…	Perguntando ao Claude Code…
+Claude Code didn't say how much is used	O Claude Code não disse quanto foi usado
+Session	Sessão
+Week	Semana

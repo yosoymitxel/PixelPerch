@@ -121,6 +121,8 @@ pub enum AppEvent {
     CloseDockSearch,
     /// A file was loaded for the preview.
     Preview(crate::preview::News),
+    /// What Claude Code said about its limits.
+    ClaudeUsage(crate::ai::usage::News),
     /// For the Tools tab.
     Tool(crate::tools::News),
     Shelf(crate::shelf::News),

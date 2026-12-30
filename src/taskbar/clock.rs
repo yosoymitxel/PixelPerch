@@ -89,6 +89,11 @@ fn date_picture(day: Option<&SYSTEMTIME>, picture: PCWSTR) -> String {
     wide_to_string(&buf, n)
 }
 
+/// The short name of a day's weekday ("Fri"), in the user's language.
+pub fn weekday_of(year: u16, month: u16, day: u16) -> String {
+    date_picture(Some(&SYSTEMTIME { wYear: year, wMonth: month, wDay: day, ..Default::default() }), w!("ddd"))
+}
+
 /// Today in the user's long format ("Monday, December 7, 2026"), for the
 /// clock's tip.
 pub fn long_date() -> String {

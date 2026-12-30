@@ -15,6 +15,7 @@ PC.
 | Your notifications, if Windows gives it access | to show them in the island | not saved |
 | Which app is in front and which run behind it | screen time: names of apps and minutes | 14 days, or up to 2 years if you choose so in Settings, Tabs (on a PC used on less than three days in four weeks: as many days of use), until you delete it |
 | The titles of your open browser tabs and the address of the one in front, when you click a website in the AI tab | to go to its tab instead of opening another | not saved |
+| How much of your Claude plan is used, when you open the AI tab with Claude Code on the PC | to show it. Claude Code asks for it itself; PixelPerch doesn't see your sign-in | not saved |
 | Wi-Fi networks nearby, when you open their list | to show and join them. Windows counts this as your location and asks you first | not saved |
 | What plays on your PC | the music tab, and the dock's own Start if you use it | not saved |
 | Your Windows account's name and picture, and the address of a Microsoft account | to show them in the dock's own Start, if you use it | not saved |
@@ -49,6 +50,7 @@ last five restores.
 | [Wallhaven](https://wallhaven.cc), [Picsum](https://picsum.photos), [Bing](https://www.bing.com) | in the Wallpapers tab, and once a day with "Daily" on | the section you look at |
 | [LRCLIB](https://lrclib.net) | while music plays, with "Synced lyrics" on (off at first) | the song's title and artist |
 | Your calendar's service (Google Calendar, Outlook, Todoist) | every half hour, once you pasted a calendar's link in Settings | a request for that calendar, by its link |
+| Claude Code on your PC, which asks Anthropic | when you open the AI tab with Claude in it, at most every 3 minutes | nothing from PixelPerch |
 | Google | only when you pick "Search the web for …", in your browser | the words you typed |
 | GitHub | only the copy from GitHub: every hour, with "Look for updates" on | a request for the newest version |
 

@@ -41,6 +41,7 @@ Apps on each screen
 Apps show up here once they play something.
 Apps, Windows settings and your files, by name
 Area
+Asking Claude Code…
 Assistants
 Auto
 Auto-hide
@@ -77,6 +78,7 @@ Check for updates
 Checking the link…
 Choose files
 City
+Claude Code didn't say how much is used
 Clear
 Clear all
 Clear all?
@@ -549,6 +551,7 @@ Search the web for “{}”
 Second screen only
 Secured
 Select all
+Session
 Set up
 Setting up
 Settings
@@ -731,6 +734,7 @@ Wallpaper
 Wallpapers
 Weather
 Website
+Week
 Weekday
 What drops down from the island
 What the closed island shows

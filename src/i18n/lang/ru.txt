@@ -845,3 +845,7 @@ Pin lyrics over maximised windows	Закрепить текст песни по�
 Keep closed-island lyrics visible instead of shrinking to a thin line	Закрытый остров продолжает показывать текст песни вместо того, чтобы сворачиваться в тонкую линию
 Stay visible on notifications	Оставлять видимой при уведомлениях
 With Auto-hide on: keep the dock out while an app has an unread notification or flashes	При включённом автоскрытии: держать панель открытой, пока у приложения есть непрочитанное уведомление или оно мигает
+Asking Claude Code…	Спрашиваем Claude Code…
+Claude Code didn't say how much is used	Claude Code не сообщил, сколько использовано
+Session	Сеанс
+Week	Неделя

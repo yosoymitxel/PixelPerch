@@ -227,8 +227,9 @@ impl Usage {
     /// As if Claude Code had said this much is used.
     #[cfg(test)]
     pub fn showing(limits: &[(Span, u8)]) -> Usage {
-        let resets = Some(Moment { day: None, minute: 17 * 60 + 10 });
-        let limits = limits.iter().map(|(span, used)| Limit { span: span.clone(), used: *used, resets }).collect();
+        // The session starts again today, the rest on another day.
+        let resets = |span: &Span| Some(Moment { day: (*span != Span::Session).then(|| NaiveDate::from_ymd_opt(2027, 1, 4)).flatten(), minute: 17 * 60 + 10 });
+        let limits = limits.iter().map(|(span, used)| Limit { span: span.clone(), used: *used, resets: resets(span) }).collect();
         Usage { program: Some(PathBuf::new()), limits, ..Usage::default() }
     }
 

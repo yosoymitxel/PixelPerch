@@ -375,14 +375,14 @@ impl AiPanel {
         }
     }
 
-    /// The limits to show: name, percent used, when it starts again. While
-    /// Claude Code is asked, the two every plan has.
-    fn rings(&self) -> Vec<(String, Option<u8>, String)> {
+    /// The limits to show: name, percent used, when it starts again (in words
+    /// and just the time). While Claude Code is asked, the two every plan has.
+    fn rings(&self) -> Vec<(String, Option<u8>, [String; 2])> {
         let today = chrono::Local::now().date_naive();
         if self.usage.limits.is_empty() {
-            return [tr("Session"), tr("Week")].map(|name| (name.into(), None, String::new())).into();
+            return [tr("Session"), tr("Week")].map(|name| (name.into(), None, Default::default())).into();
         }
-        self.usage.limits.iter().take(RINGS).map(|l| (l.name().into(), Some(l.used), l.resets_text(today))).collect()
+        self.usage.limits.iter().take(RINGS).map(|l| (l.name().into(), Some(l.used), [l.resets_text(today), l.when(today)])).collect()
     }
 
     /// A card for each limit, side by side.
@@ -406,7 +406,9 @@ impl AiPanel {
             let room = foot.y - inner.y - 18.0;
             let size = RING.min(inner.w).min(room - 12.0);
             draw_ring(p, RectF { x: card.x + (w - size) / 2.0, y: inner.y + 18.0 + (room - size) / 2.0, w: size, h: size }, *used);
-            p.text(resets, foot, &soft);
+            // Between three there may be room for the time only.
+            let fits = p.text_width(&resets[0], &soft) <= foot.w;
+            p.text(&resets[usize::from(!fits)], foot, &soft);
         }
     }
 

@@ -154,7 +154,7 @@ fn what_cannot_be_sent_shows_before_the_phone_is_asked() {
     let t = Temp::new();
     assert_eq!(sendable(&[t.0.clone()]), Err(End::Folders));
     assert_eq!(sendable(&[t.0.join("gone.txt")]), Err(End::Disk));
-    assert_eq!(sendable(&[t.0.clone(), t.file("a.txt", b"a")]), Ok(()));
+    assert_eq!(sendable(&[t.0.clone(), t.file("a.txt", b"a")]), Ok(1));
 }
 
 /// Two ends that have their keys.

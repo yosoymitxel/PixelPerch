@@ -10,6 +10,7 @@ use windows::Win32::System::Ole::{DROPEFFECT_COPY, DROPEFFECT_NONE};
 
 use super::to_phone::{GLYPH_PHONE, ToPhone};
 use super::{Item, News, Shelf, look, same, with, without_moved};
+use crate::calendar::panel::on_accent;
 use crate::clipboard::dragout::{self, DragPayload};
 use crate::config::{Rgba, data_dir};
 use crate::events::{AppEvent, EventSender};
@@ -30,11 +31,12 @@ const TILE_MIN: f32 = 80.0;
 const GAP: f32 = 6.0;
 const PICTURE: f32 = 44.0;
 const SWITCH_W: f32 = 112.0;
-const RADIUS: f32 = 14.0;
-/// How much of the width the shelf has while files are over the island, and
-/// while they can be converted too. The other places share the rest.
-const KEEP_PART: f32 = 0.6;
-const KEEP_PART_OF_3: f32 = 0.4;
+pub const RADIUS: f32 = 16.0;
+/// Around a sign's glyph.
+const DISC: f32 = 52.0;
+/// Words keep this far from a card's edges.
+const SIDE: f32 = 10.0;
+const BUTTON_H: f32 = 28.0;
 /// How often the tab looks whether what it says about a phone is over.
 const PHONE_TICK_MS: u32 = 1000;
 /// Explorer moves files after the drop.
@@ -60,6 +62,8 @@ pub enum ShelfAction {
     Clear,
     /// All of them go to a phone: which one is asked then.
     ToPhone,
+    /// Pick files for a phone in Windows' dialog.
+    Choose,
     Pick(usize),
     StopSending,
 }
@@ -89,22 +93,26 @@ pub struct ShelfPanel {
     trouble: Option<&'static str>,
     /// Files on their way to a phone.
     to_phone: Option<ToPhone>,
+    /// Sending to a phone is switched off.
+    no_phone: bool,
 }
 
 pub fn faint(c: Rgba, a: u8) -> Rgba {
     Rgba(c.0, c.1, c.2, a)
 }
 
+/// `n` cards of the same width, side by side.
+fn cards(area: RectF, n: usize) -> impl Iterator<Item = RectF> {
+    let w = (area.w - GAP * (n - 1) as f32) / n as f32;
+    (0..n).map(move |i| RectF { x: area.x + i as f32 * (w + GAP), w, ..area })
+}
+
 /// Where to drop to keep files, to send them to a phone and to convert them.
-fn zones(area: RectF, convert: bool) -> Vec<(Zone, RectF)> {
-    let others: &[Zone] = if convert { &[Zone::Phone, Zone::Tools] } else { &[Zone::Phone] };
-    let n = others.len() as f32;
-    let free = area.w - GAP * n;
-    let keep = free * if convert { KEEP_PART_OF_3 } else { KEEP_PART };
-    let w = (free - keep) / n;
-    let mut out = vec![(Zone::Keep, RectF { w: keep, ..area })];
-    out.extend(others.iter().enumerate().map(|(i, z)| (*z, RectF { x: area.x + keep + GAP + i as f32 * (w + GAP), w, ..area })));
-    out
+fn zones(area: RectF, phone: bool, convert: bool) -> Vec<(Zone, RectF)> {
+    let all = [(Zone::Keep, true), (Zone::Phone, phone), (Zone::Tools, convert)];
+    let wanted: Vec<Zone> = all.into_iter().filter(|(_, on)| *on).map(|(z, _)| z).collect();
+    let places = cards(area, wanted.len());
+    wanted.into_iter().zip(places).collect()
 }
 
 /// How wide the Copy / Move switch is: each half fits the longer word.
@@ -114,14 +122,30 @@ fn switch_w(p: &Painter) -> f32 {
     (2.0 * words[0].max(words[1])).max(SWITCH_W)
 }
 
-/// A glyph, a title and a line below it, in the middle of `r`.
-pub fn sign(p: &mut Painter, r: RectF, glyph: char, color: Rgba, title: &str, detail: &str) {
+/// A glyph on a disc, a title and a line below it, in the middle of `r`. `lit`:
+/// the one that counts.
+pub fn sign(p: &mut Painter, r: RectF, glyph: char, lit: bool, title: &str, detail: &str) {
     let theme = p.theme.clone();
     let mid = r.y + r.h / 2.0;
-    p.icon(glyph, RectF { y: mid - 45.0, h: 33.0, ..r }, 27.0, color);
-    let st = TextStyle { size: 14.0, weight: 600, color: theme.text, align: Align::Center, ..TextStyle::default() };
-    p.text(title, RectF { y: mid - 4.0, h: 20.0, ..r }, &st);
-    p.text(detail, RectF { y: mid + 17.0, h: 18.0, ..r }, &TextStyle { size: 12.0, weight: 400, color: theme.subtext, ..st });
+    let (disc, ink) = if lit { (theme.accent, on_accent(theme.accent)) } else { (faint(theme.text, 0x1C), theme.text) };
+    let place = RectF { x: r.x + (r.w - DISC) / 2.0, y: mid - 58.0, w: DISC, h: DISC };
+    p.round_rect(place, DISC / 2.0, disc);
+    p.icon(glyph, place, 22.0, ink);
+    let words = RectF { x: r.x + SIDE, w: r.w - 2.0 * SIDE, ..r };
+    let st = TextStyle { size: 13.5, weight: 600, color: theme.text, align: Align::Center, ..TextStyle::default() };
+    p.text(title, RectF { y: mid + 8.0, h: 20.0, ..words }, &st);
+    p.text(detail, RectF { y: mid + 28.0, h: 17.0, ..words }, &TextStyle { size: 11.5, weight: 400, color: theme.subtext, ..st });
+}
+
+/// A pill with a word in the middle, `r.h` high and as wide as it needs, up to
+/// `r.w`, with its right end or its middle where `r` has it.
+pub fn pill(p: &mut Painter, r: RectF, right: bool, label: &str, a: ShelfAction, hits: &mut Vec<HitRegion>) {
+    let st = TextStyle { size: 12.0, weight: 600, color: p.theme.text, align: Align::Center, ..TextStyle::default() };
+    let w = (p.text_width(label, &st).ceil() + 32.0).min(r.w);
+    let b = RectF { x: r.x + (r.w - w) / if right { 1.0 } else { 2.0 }, w, ..r };
+    p.round_rect(b, b.h / 2.0, faint(p.theme.text, 0x24));
+    p.text(label, b, &st);
+    hits.push(HitRegion { rect: b, action: Action::Shelf(a), drag: false });
 }
 
 impl ShelfPanel {
@@ -163,7 +187,7 @@ impl ShelfPanel {
 
     /// What the pointer is over.
     fn zone(&self, convert: bool) -> Zone {
-        zones(self.area, convert).into_iter().find(|(_, r)| r.contains(self.at.0, self.at.1)).map_or(Zone::Keep, |(z, _)| z)
+        zones(self.area, !self.no_phone, convert).into_iter().find(|(_, r)| r.contains(self.at.0, self.at.1)).map_or(Zone::Keep, |(z, _)| z)
     }
 
     /// Asks which phone; one sending at a time.
@@ -218,15 +242,37 @@ impl ShelfPanel {
     fn draw_zones(&self, p: &mut Painter, area: RectF, convert: bool) {
         let theme = p.theme.clone();
         let over = self.zone(convert);
-        for (zone, r) in zones(area, convert) {
+        for (zone, r) in zones(area, !self.no_phone, convert) {
             let (glyph, title, detail) = match zone {
-                Zone::Keep => (GLYPH_SHELF, tr("Keep on the shelf"), tr("To drag out again anywhere")),
+                Zone::Keep => (GLYPH_SHELF, tr("Keep on the shelf"), tr("For later")),
                 Zone::Phone => (GLYPH_PHONE, tr("Send to phone"), tr("With Quick Share")),
                 Zone::Tools => (GLYPH_CONVERT, tr("Convert"), tr("Into another format")),
             };
             let on = zone == over;
-            p.round_rect(r, RADIUS, if on { faint(theme.accent, 0x3A) } else { faint(theme.text, 0x12) });
-            sign(p, r, glyph, if on { theme.accent } else { theme.subtext }, title, detail);
+            p.round_rect(r, RADIUS, if on { faint(theme.accent, 0x33) } else { faint(theme.text, 0x12) });
+            if on {
+                p.round_rect_stroke(r.inset(0.75), RADIUS - 0.75, 1.5, theme.accent);
+            }
+            sign(p, r, glyph, on, title, detail);
+        }
+    }
+
+    /// Nothing on the shelf: where to drop, and files for a phone at a click.
+    fn draw_empty(&self, p: &mut Painter, area: RectF, hits: &mut Vec<HitRegion>) {
+        let back = faint(p.theme.text, 0x12);
+        let mut places = cards(area, if self.no_phone { 1 } else { 2 });
+        // Side by side, both are a little higher: one has a button below.
+        let foot = BUTTON_H + 14.0;
+        let higher = |r: RectF| if self.no_phone { r } else { RectF { h: r.h - foot + 8.0, ..r } };
+        if let Some(r) = places.next() {
+            p.round_rect(r, RADIUS, back);
+            sign(p, higher(r), GLYPH_SHELF, false, tr("Drop files here"), tr("And drag them out somewhere else"));
+        }
+        if let Some(r) = places.next() {
+            p.round_rect(r, RADIUS, back);
+            sign(p, higher(r), GLYPH_PHONE, true, tr("Send to phone"), tr("With Quick Share, nothing to install"));
+            let place = RectF { x: r.x + SIDE, y: r.y + r.h - foot, w: r.w - 2.0 * SIDE, h: BUTTON_H };
+            pill(p, place, false, tr("Choose files"), ShelfAction::Choose, hits);
         }
     }
 
@@ -251,7 +297,9 @@ impl ShelfPanel {
         if self.items.len() > 1 {
             pill(p, Some(GLYPH_ALL), tr("Drag all"), ShelfAction::All);
         }
-        pill(p, Some(GLYPH_PHONE), tr("To phone"), ShelfAction::ToPhone);
+        if !self.no_phone {
+            pill(p, Some(GLYPH_PHONE), tr("To phone"), ShelfAction::ToPhone);
+        }
         self.draw_switch(p, RectF { w: right - r.x, ..r }, hits);
         right -= switch_w(p) + GAP;
         let words = trf("{} on the shelf", &[&self.items.len()]);
@@ -332,6 +380,7 @@ impl Panel for ShelfPanel {
     }
 
     fn on_open(&mut self, ctx: &mut Ctx) {
+        self.no_phone = !ctx.cfg.shelf.phone;
         self.load(data_dir().join("shelf.json"));
         self.look(Duration::ZERO, ctx.tx);
     }
@@ -366,10 +415,7 @@ impl Panel for ShelfPanel {
             return;
         }
         if self.items.is_empty() {
-            let theme = p.theme.clone();
-            p.round_rect(area, RADIUS, faint(theme.text, 0x0C));
-            sign(p, area, GLYPH_SHELF, theme.subtext, tr("Drop files here"), tr("Then go to another folder or app and drag them out again"));
-            return;
+            return self.draw_empty(p, area, hits);
         }
         self.draw_head(p, RectF { h: HEAD, ..area }, hits);
         self.draw_tiles(p, RectF { y: area.y + HEAD + 8.0, h: area.h - HEAD - 8.0, ..area }, hits);
@@ -399,6 +445,7 @@ impl Panel for ShelfPanel {
                 let there = self.items.iter().filter(|i| !self.gone.contains(&i.path)).map(|i| PathBuf::from(&i.path)).collect();
                 self.send(there, ctx.tx);
             }
+            ShelfAction::Choose => tools::choose::choose(false, ctx.tx.clone()),
             ShelfAction::Pick(i) => {
                 if let Some(t) = &mut self.to_phone {
                     t.pick(*i, ctx.tx);
@@ -421,7 +468,10 @@ impl Panel for ShelfPanel {
     fn on_event(&mut self, e: &AppEvent, ctx: &mut Ctx) -> bool {
         let AppEvent::Shelf(news) = e else { return false };
         match news {
-            News::Over { convert, .. } => self.dragged = Some(*convert),
+            News::Over { convert, .. } => {
+                self.no_phone = !ctx.cfg.shelf.phone;
+                self.dragged = Some(*convert);
+            }
             News::Left => return self.dragged.take().is_some(),
             News::Dropped { files, convert, .. } => {
                 self.dragged = None;
@@ -440,6 +490,7 @@ impl Panel for ShelfPanel {
                 self.take(files);
                 self.look(Duration::ZERO, ctx.tx);
             }
+            News::Chosen(files) => self.send(files.iter().map(PathBuf::from).collect(), ctx.tx),
             News::Phone(news) => match &mut self.to_phone {
                 Some(t) => t.on_news(news, ctx.tx),
                 None => return false,
@@ -502,14 +553,39 @@ mod tests {
         let mut s = ShelfPanel { area: RectF { x: 0.0, y: 40.0, w: 500.0, h: 200.0 }, ..ShelfPanel::default() };
         s.on_hover(450.0, 100.0);
         assert_eq!((s.zone(true), s.zone(false)), (Zone::Tools, Zone::Phone));
-        s.on_hover(280.0, 100.0);
+        s.on_hover(240.0, 100.0);
         assert_eq!((s.zone(true), s.zone(false)), (Zone::Phone, Zone::Keep));
         s.on_hover(100.0, 100.0);
         assert_eq!(s.zone(true), Zone::Keep);
         // Between two places, files are only kept.
-        let between = zones(s.area, false)[1].1.x - GAP / 2.0;
-        s.on_hover(between, 100.0);
+        s.on_hover(250.0, 100.0);
         assert_eq!(s.zone(false), Zone::Keep);
+        // Switched off, nothing is said about a phone.
+        s.no_phone = true;
+        s.on_hover(450.0, 100.0);
+        assert_eq!((s.zone(true), s.zone(false)), (Zone::Tools, Zone::Keep));
+    }
+
+    #[test]
+    fn places_to_drop_are_as_wide_as_each_other() {
+        let area = RectF { x: 16.0, y: 40.0, w: 504.0, h: 198.0 };
+        for (phone, convert, n) in [(true, true, 3), (true, false, 2), (false, true, 2), (false, false, 1)] {
+            let z = zones(area, phone, convert);
+            assert_eq!(z.len(), n);
+            assert!(z.iter().all(|(_, r)| (r.w - z[0].1.w).abs() < 0.01));
+            let last = z[n - 1].1;
+            assert!((last.x + last.w - area.x - area.w).abs() < 0.01);
+        }
+    }
+
+    #[test]
+    fn an_empty_shelf_offers_files_for_a_phone_unless_switched_off() {
+        let area = RectF { x: 0.0, y: 0.0, w: 504.0, h: 198.0 };
+        for (no_phone, actions) in [(false, vec![Action::Shelf(ShelfAction::Choose)]), (true, vec![])] {
+            let mut hits = Vec::new();
+            shot::take("shelf-empty", 504, 198, |p| ShelfPanel { no_phone, ..ShelfPanel::default() }.draw(p, area, &mut hits));
+            assert_eq!(hits.iter().map(|h| h.action.clone()).collect::<Vec<_>>(), actions);
+        }
     }
 
     #[test]
@@ -583,12 +659,19 @@ mod tests {
         }
     }
 
-    /// Its other looks: empty at the small width, files over it at the usual.
+    /// Its other looks: empty, and files over it, with and without a phone.
     #[test]
     #[ignore = "pictures to look at"]
     fn look_shelf() {
-        let small = std::env::var("NP_WIDTH").is_ok_and(|w| w == "520");
-        let mut s = ShelfPanel { dragged: (!small).then_some(true), at: (450.0, 100.0), ..ShelfPanel::default() };
-        shot::tab(PanelId::Shelf, |p, area, hits| s.draw(p, area, hits));
+        for (name, dragged, at, no_phone) in [
+            ("shelf-empty", None, 0.0, false),
+            ("shelf-empty-no-phone", None, 0.0, true),
+            ("shelf-drag", Some(true), 270.0, false),
+            ("shelf-drag-keep", Some(false), 100.0, false),
+            ("shelf-drag-no-phone", Some(true), 450.0, true),
+        ] {
+            let mut s = ShelfPanel { dragged, at: (at, 100.0), no_phone, ..ShelfPanel::default() };
+            shot::tab_as(name, PanelId::Shelf, |p, area, hits| s.draw(p, area, hits));
+        }
     }
 }

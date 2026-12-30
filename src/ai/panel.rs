@@ -3,7 +3,7 @@
 use std::collections::HashMap;
 use std::time::Instant;
 
-use super::usage::{self, Limit, Usage};
+use super::usage::{self, Usage};
 use super::{Face, Tile, reordered, tiles};
 use crate::config::{Rgba, Theme};
 use crate::controls::system;
@@ -14,6 +14,7 @@ use crate::panels::{Ctx, Panel, PanelId};
 use crate::ui::brand::Brands;
 use crate::ui::hit::{Action, HitRegion};
 use crate::ui::painter::{Align, Painter, TextStyle};
+use crate::widgets::panel::arc;
 
 const COLUMNS: usize = 7;
 const GAP: f32 = 6.0;
@@ -24,14 +25,24 @@ const LABEL_H: f32 = 16.0;
 /// Between a logo and its name, where the tile is high enough.
 const SPACE: f32 = 10.0;
 
-/// The Claude plan's limits, above the tiles.
-const USAGE_H: f32 = 34.0;
-const USAGE_GAP: f32 = 8.0;
-const USAGE_SHOWN: usize = 4;
-const BAR_H: f32 = 4.0;
+/// The Claude plan's limits, a ring each, beside the tiles. Up to `ROWS`
+/// tiles are rows in a column; more keep their grid, and the rings get smaller.
+const ROWS: usize = 3;
+const SIDE_W: f32 = 160.0;
+const NARROW_W: f32 = 104.0;
+const RING: f32 = 104.0;
+const RINGS: usize = 3;
+const PAD: f32 = 14.0;
+/// Where the words of a row begin, and its logo's size.
+const ROW_WORDS: f32 = 54.0;
+const ROW_LOGO: f32 = 26.0;
+/// Below this width there is no room for seven tiles in a row.
+const FULL_W: f32 = 440.0;
+const C_CLAUDE: Rgba = Rgba(0xD9, 0x77, 0x57, 0xFF);
 /// From here on, a limit is nearly used up.
 const NEARLY: u8 = 90;
-const C_NEARLY: Rgba = Rgba(0xFF, 0xB8, 0x4D, 0xFF);
+const C_NEARLY: Rgba = Rgba(0xFF, 0x6B, 0x62, 0xFF);
+const GLYPH_DUET: char = '\u{E9D2}';
 const GLYPH_OPEN: char = '\u{E8A7}';
 
 /// A website's tile and an app's until its icon is read.
@@ -138,13 +149,58 @@ impl Default for AiPanel {
     }
 }
 
-/// Tile number `i` of `n`: up to seven a row, fewer share the width.
+/// Tile number `i` of `n`: up to seven a row, fewer share the width. Beside
+/// the limits there is room for five or six, or they are rows.
 fn tile(i: usize, n: usize, area: RectF) -> RectF {
-    let cols = n.clamp(1, COLUMNS);
+    let most = match area.w {
+        w if is_column(w) => 1,
+        w if w < FULL_W => if n > 15 { 6 } else { 5 },
+        _ => COLUMNS,
+    };
+    let cols = n.clamp(1, most);
     let rows = n.div_ceil(cols).max(1);
     let w = (area.w - GAP * (cols - 1) as f32) / cols as f32;
     let h = (area.h - GAP * (rows - 1) as f32) / rows as f32;
     RectF { x: area.x + (i % cols) as f32 * (w + GAP), y: area.y + (i / cols) as f32 * (h + GAP), w, h }
+}
+
+fn is_column(w: f32) -> bool {
+    w < SIDE_W + 1.0
+}
+
+/// Where the limits, `n` tiles and the row for Duet's credit go. In a grid the
+/// limits themselves open Claude's page.
+fn split(r: RectF, n: usize) -> (RectF, RectF, Option<RectF>) {
+    if n > ROWS {
+        let x = NARROW_W + GAP;
+        return (RectF { w: NARROW_W, ..r }, RectF { x: r.x + x, w: r.w - x, ..r }, None);
+    }
+    let side = RectF { x: r.x + r.w - SIDE_W, w: SIDE_W, ..r };
+    let row = (r.h - GAP * n as f32) / (n + 1) as f32;
+    (RectF { w: r.w - SIDE_W - GAP, ..r }, RectF { h: r.h - row - GAP, ..side }, Some(RectF { y: r.y + r.h - row, h: row, ..side }))
+}
+
+/// A row's name, and below it what it is.
+fn row_words(p: &mut Painter, r: RectF, name: &str, detail: &str) {
+    let theme = p.theme.clone();
+    let mid = r.y + r.h / 2.0;
+    let line = RectF { x: r.x + ROW_WORDS, w: r.w - ROW_WORDS - 10.0, ..r };
+    p.text(name, RectF { y: mid - 17.0, h: 18.0, ..line }, &TextStyle { size: 12.5, weight: 600, color: theme.text, ..TextStyle::default() });
+    p.text(detail, RectF { y: mid, h: 16.0, ..line }, &TextStyle { size: 11.0, color: theme.subtext, ..TextStyle::default() });
+}
+
+/// How much is used, as a ring filling `r` (a square); None: not known.
+fn draw_ring(p: &mut Painter, r: RectF, used: Option<u8>) {
+    let color = if used.is_some_and(|u| u >= NEARLY) { C_NEARLY } else { C_CLAUDE };
+    let width = (r.w / 17.0).max(3.5);
+    let (cx, cy, radius) = (r.x + r.w / 2.0, r.y + r.h / 2.0, (r.w - width) / 2.0);
+    p.stroke(&arc(cx, cy, radius, 1.0), width, Rgba(color.0, color.1, color.2, 0x30));
+    if let Some(u) = used.filter(|u| *u > 0) {
+        p.stroke(&arc(cx, cy, radius, f32::from(u) / 100.0), width, color);
+    }
+    let words = used.map_or("\u{2026}".into(), |u| format!("{u}%"));
+    let st = TextStyle { size: (r.w * 0.23).max(10.0), weight: 600, color: p.theme.text, align: Align::Center, ..TextStyle::default() };
+    p.text(&words, r, &st);
 }
 
 fn drag_top_left(pointer: (f32, f32), grab: (f32, f32), size: (f32, f32), area: RectF) -> (f32, f32) {
@@ -292,59 +348,92 @@ impl AiPanel {
             p.round_rect(rect, radius, Rgba(theme.text.0, theme.text.1, theme.text.2, TILE_ALPHA));
         }
 
+        if self.area.is_some_and(|a| is_column(a.w)) {
+            let size = ROW_LOGO + 2.0 * lift;
+            self.draw_logo(p, theme, item, RectF { x: rect.x + 16.0, y: rect.y + (rect.h - size) / 2.0, w: size, h: size });
+            let what = if matches!(item.face, Face::App(_)) { tr("PC app") } else { tr("Web") };
+            return row_words(p, rect, &item.name, what);
+        }
         let logo_size = LOGO + 2.0 * lift;
-        let space = SPACE.min(rect.h - logo_size - LABEL_H - 2.0).max(0.0);
+        let space = SPACE.min((rect.h - logo_size - LABEL_H - 2.0) / 3.0).max(0.0);
         let y = rect.y + (rect.h - logo_size - space - LABEL_H) / 2.0;
         let logo = RectF { x: rect.x + (rect.w - logo_size) / 2.0, y, w: logo_size, h: logo_size };
-        match &item.face {
-            Face::Brand(brand) => self.brands.draw(p, *brand, logo),
-            Face::App(source) => match crate::ui::app_icons::get(source) {
-                Some(bmp) => p.scaled_image(&bmp, logo),
-                None => p.icon(GLYPH_APP, logo, 22.0 + lift, theme.subtext),
-            },
-            Face::Site => p.icon(GLYPH_SITE, logo, 22.0 + lift, theme.text),
-        }
+        self.draw_logo(p, theme, item, logo);
         let name = TextStyle { size: 11.0, weight: 600, color: theme.text, align: Align::Center, ..TextStyle::default() };
         p.text(&item.name, RectF { y: y + logo_size + space, h: LABEL_H, ..rect }, &name);
     }
 
-    /// One limit: its name and percent, when it starts again, and a bar.
-    fn draw_limit(p: &mut Painter, r: RectF, limit: &Limit) {
-        let theme = p.theme.clone();
-        let color = if limit.used >= NEARLY { C_NEARLY } else { theme.accent };
-        let line = RectF { y: r.y + 5.0, h: 15.0, ..r };
-        let bold = TextStyle { size: 11.0, weight: 600, color: theme.text, ..TextStyle::default() };
-        let when = limit.when(chrono::Local::now().date_naive());
-        let small = TextStyle { size: 10.0, weight: 400, color: theme.subtext, align: Align::Right, ..bold };
-        let w = p.text_width(&when, &small).ceil() + 1.0;
-        p.text(&when, RectF { x: r.x + r.w - w, w, ..line }, &small);
-        p.text(&format!("{} {}%", limit.name(), limit.used), RectF { w: r.w - w - 4.0, ..line }, &bold);
-        p.progress(RectF { y: r.y + r.h - BAR_H - 6.0, h: BAR_H, ..r }, f32::from(limit.used) / 100.0, color);
+    fn draw_logo(&mut self, p: &mut Painter, theme: &Theme, item: &Tile, r: RectF) {
+        let glyph = r.w * 0.73;
+        match &item.face {
+            Face::Brand(brand) => self.brands.draw(p, *brand, r),
+            Face::App(source) => match crate::ui::app_icons::get(source) {
+                Some(bmp) => p.scaled_image(&bmp, r),
+                None => p.icon(GLYPH_APP, r, glyph, theme.subtext),
+            },
+            Face::Site => p.icon(GLYPH_SITE, r, glyph, theme.text),
+        }
     }
 
-    fn draw_usage(&self, p: &mut Painter, r: RectF, hits: &mut Vec<HitRegion>) {
-        let theme = p.theme.clone();
-        p.round_rect(r, 12.0, Rgba(theme.text.0, theme.text.1, theme.text.2, TILE_ALPHA));
-        // The rest is on Claude's own page: Duet's credit, too.
-        let st = TextStyle { size: 11.0, weight: 600, color: theme.text, ..TextStyle::default() };
-        let w = p.text_width("Duet", &st).ceil() + 38.0;
-        let more = RectF { x: r.x + r.w - w - 5.0, y: r.y + 5.0, w, h: r.h - 10.0 };
-        p.round_rect(more, more.h / 2.0, Rgba(theme.text.0, theme.text.1, theme.text.2, 0x1C));
-        p.text("Duet", RectF { x: more.x + 11.0, ..more }, &st);
-        p.icon(GLYPH_OPEN, RectF { x: more.x + more.w - 24.0, w: 14.0, ..more }, 10.0, theme.subtext);
-        hits.push(HitRegion { rect: more, action: Action::ClaudeUsage, drag: false });
+    /// The limits to show: name, percent used, when it starts again. While
+    /// Claude Code is asked, the two every plan has.
+    fn rings(&self) -> Vec<(String, Option<u8>, String)> {
+        let today = chrono::Local::now().date_naive();
+        if self.usage.limits.is_empty() {
+            return [tr("Session"), tr("Week")].map(|name| (name.into(), None, String::new())).into();
+        }
+        self.usage.limits.iter().take(RINGS).map(|l| (l.name().into(), Some(l.used), l.resets_text(today))).collect()
+    }
 
-        let room = RectF { x: r.x + 12.0, w: more.x - r.x - 24.0, ..r };
-        let shown = self.usage.limits.len().min(USAGE_SHOWN);
-        if shown == 0 {
-            let words = if self.usage.asking { tr("Asking Claude Code\u{2026}") } else { tr("Claude Code didn't say how much is used") };
-            p.text(words, room, &TextStyle { weight: 400, color: theme.subtext, ..st });
-            return;
+    /// A card for each limit, side by side.
+    fn draw_limits(&self, p: &mut Painter, r: RectF) {
+        let theme = p.theme.clone();
+        let back = Rgba(theme.text.0, theme.text.1, theme.text.2, TILE_ALPHA);
+        let soft = TextStyle { size: 11.5, color: theme.subtext, align: Align::Center, ..TextStyle::default() };
+        if self.usage.limits.is_empty() && !self.usage.asking {
+            p.round_rect(r, RADIUS, back);
+            return p.text(tr("Claude Code didn't say how much is used"), r.inset(PAD), &soft);
         }
-        let w = (room.w - 14.0 * (shown - 1) as f32) / shown as f32;
-        for (i, limit) in self.usage.limits.iter().take(shown).enumerate() {
-            Self::draw_limit(p, RectF { x: room.x + i as f32 * (w + 14.0), w, ..room }, limit);
+        let rings = self.rings();
+        let n = rings.len() as f32;
+        let w = (r.w - GAP * (n - 1.0)) / n;
+        for (i, (name, used, resets)) in rings.iter().enumerate() {
+            let card = RectF { x: r.x + i as f32 * (w + GAP), w, ..r };
+            p.round_rect(card, RADIUS, back);
+            let inner = card.inset(PAD);
+            p.text(name, RectF { h: 18.0, ..inner }, &TextStyle { size: 12.5, weight: 600, color: theme.text, ..TextStyle::default() });
+            let foot = RectF { y: inner.y + inner.h - 16.0, h: 16.0, ..inner };
+            let room = foot.y - inner.y - 18.0;
+            let size = RING.min(inner.w).min(room - 12.0);
+            draw_ring(p, RectF { x: card.x + (w - size) / 2.0, y: inner.y + 18.0 + (room - size) / 2.0, w: size, h: size }, *used);
+            p.text(resets, foot, &soft);
         }
+    }
+
+    /// All of them in one narrow card, one above the other.
+    fn draw_limits_narrow(&self, p: &mut Painter, r: RectF, hits: &mut Vec<HitRegion>) {
+        let theme = p.theme.clone();
+        p.round_rect(r, RADIUS, Rgba(theme.text.0, theme.text.1, theme.text.2, TILE_ALPHA));
+        hits.push(HitRegion { rect: r, action: Action::ClaudeUsage, drag: false });
+        let rings = self.rings();
+        let h = (r.h - 14.0) / rings.len() as f32;
+        let st = TextStyle { size: 10.5, weight: 600, color: theme.subtext, align: Align::Center, ..TextStyle::default() };
+        for (i, (name, used, _)) in rings.iter().enumerate() {
+            let slot = RectF { y: r.y + 7.0 + i as f32 * h, h, ..r };
+            let size = (h - 22.0).min(r.w - 2.0 * PAD);
+            draw_ring(p, RectF { x: r.x + (r.w - size) / 2.0, y: slot.y + 3.0, w: size, h: size }, *used);
+            p.text(name, RectF { x: r.x + 6.0, w: r.w - 12.0, y: slot.y + size + 4.0, h: 15.0 }, &st);
+        }
+    }
+
+    /// The rest is on Claude's own page: Duet's credit, too.
+    fn draw_credit(&self, p: &mut Painter, r: RectF, hits: &mut Vec<HitRegion>) {
+        let theme = p.theme.clone();
+        p.round_rect(r, RADIUS, Rgba(theme.text.0, theme.text.1, theme.text.2, TILE_ALPHA));
+        p.icon(GLYPH_DUET, RectF { x: r.x + 16.0, w: ROW_LOGO, ..r }, 20.0, theme.text);
+        row_words(p, RectF { w: r.w - 18.0, ..r }, "Duet", tr("See the credit"));
+        p.icon(GLYPH_OPEN, RectF { x: r.x + r.w - 28.0, w: 16.0, ..r }, 10.0, theme.subtext);
+        hits.push(HitRegion { rect: r, action: Action::ClaudeUsage, drag: false });
     }
 }
 
@@ -452,8 +541,15 @@ impl Panel for AiPanel {
     fn draw(&mut self, p: &mut Painter, whole: RectF, hits: &mut Vec<HitRegion>) {
         let mut area = whole;
         if self.usage.shows() {
-            self.draw_usage(p, RectF { h: USAGE_H, ..whole }, hits);
-            area = RectF { y: whole.y + USAGE_H + USAGE_GAP, h: whole.h - USAGE_H - USAGE_GAP, ..whole };
+            let (limits, tiles, credit) = split(whole, self.tiles.len());
+            area = tiles;
+            match credit {
+                Some(r) => {
+                    self.draw_limits(p, limits);
+                    self.draw_credit(p, r, hits);
+                }
+                None => self.draw_limits_narrow(p, limits, hits),
+            }
         }
         if self.area.is_some_and(|prev| !same_area(prev, area)) {
             self.motion.clear();
@@ -635,36 +731,65 @@ mod tests {
         assert_eq!(panel.tiles.iter().map(|item| item.key.clone()).collect::<Vec<_>>(), before);
     }
 
-    /// With the limits, for two rows of tiles and for three.
-    fn with_limits(tiles: usize) -> AiPanel {
+    /// With `limits` of the plan's limits, beside `tiles` tiles.
+    fn with_limits(tiles: usize, limits: usize) -> AiPanel {
         let mut panel = AiPanel::default();
         let more = panel.tiles.clone();
         panel.tiles.extend(more);
         panel.tiles.truncate(tiles);
-        panel.usage = Usage::showing(&[(usage::Span::Session, 65), (usage::Span::Week, 20), (usage::Span::WeekOf("Fable".into()), 92)]);
+        // Claude's own, and an app beside it.
+        if tiles == 2 {
+            panel.tiles.remove(0);
+            panel.tiles.push(Tile { name: "Claude".into(), face: Face::App("nothing".into()), ..panel.tiles[0].clone() });
+        }
+        let all = [(usage::Span::Session, 7), (usage::Span::Week, 87), (usage::Span::WeekOf("Fable".into()), 92)];
+        panel.usage = Usage::showing(&all[..limits]);
         panel
     }
 
     #[test]
-    fn the_limits_leave_room_for_three_rows_of_tiles() {
-        for count in [14, 21] {
-            let mut hits = Vec::new();
-            crate::ui::painter::shot::take("ai-limits", 528, 202, |p| with_limits(count).draw(p, AREA, &mut hits));
-            assert_eq!(hits.len(), count + 1);
-            assert_eq!(hits[0].action, Action::ClaudeUsage);
-            let first = hits[1].rect;
-            assert!(first.y >= USAGE_H + USAGE_GAP && first.h >= LOGO + LABEL_H, "{first:?}");
-            let last = hits.last().unwrap().rect;
-            assert!(last.y + last.h <= AREA.h + 0.01);
+    fn limits_tiles_and_credit_have_places_of_their_own() {
+        for width in [464.0, 504.0, 528.0, 760.0] {
+            let area = RectF { w: width, ..AREA };
+            for (count, limits) in [(1, 2), (2, 2), (3, 3), (4, 2), (14, 3), (15, 2), (21, 3)] {
+                let mut hits = Vec::new();
+                crate::ui::painter::shot::take("ai-limits", width as u32, 202, |p| with_limits(count, limits).draw(p, area, &mut hits));
+                assert_eq!(hits.len(), count + 1, "{count} at {width}");
+                assert!(hits.iter().any(|h| h.action == Action::ClaudeUsage));
+                for (i, a) in hits.iter().enumerate() {
+                    let r = a.rect;
+                    assert!(r.x >= -0.01 && r.y >= -0.01 && r.x + r.w <= width + 0.01 && r.y + r.h <= area.h + 0.01, "{count} at {width}: {r:?}");
+                    assert!(r.h >= 44.0 && r.w >= 50.0, "{count} at {width}: {r:?}");
+                    for b in &hits[i + 1..] {
+                        let b = b.rect;
+                        assert!(r.x + r.w <= b.x + 0.01 || b.x + b.w <= r.x + 0.01 || r.y + r.h <= b.y + 0.01 || b.y + b.h <= r.y + 0.01, "{count} at {width}: {r:?} {b:?}");
+                    }
+                }
+            }
         }
+    }
+
+    #[test]
+    fn rows_say_whether_it_is_the_web_or_an_app() {
+        crate::ui::painter::shot::take("ai-rows", 528, 202, |p| {
+            let st = TextStyle { size: 12.5, weight: 600, ..TextStyle::default() };
+            for link in &super::super::LINKS {
+                assert!(p.text_width(link.name, &st) <= SIDE_W - ROW_WORDS - 10.0, "{}", link.name);
+            }
+        });
     }
 
     #[test]
     #[ignore = "pictures to look at"]
     fn look_ai_limits() {
-        for count in [14, 21] {
+        for (count, limits) in [(2, 2), (3, 3), (8, 2), (14, 3), (21, 2)] {
             let name = format!("ai-limits-{count}");
-            crate::ui::painter::shot::tab_as(&name, PanelId::Ai, |p, area, hits| with_limits(count).draw(p, area, hits));
+            crate::ui::painter::shot::tab_as(&name, PanelId::Ai, |p, area, hits| with_limits(count, limits).draw(p, area, hits));
+        }
+        for (name, asking) in [("ai-limits-asking", true), ("ai-limits-nothing", false)] {
+            let mut panel = with_limits(2, 0);
+            panel.usage.asking = asking;
+            crate::ui::painter::shot::tab_as(name, PanelId::Ai, |p, area, hits| panel.draw(p, area, hits));
         }
     }
 

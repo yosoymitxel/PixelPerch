@@ -558,7 +558,6 @@ Theme	Тема
 Theme, shape and size of the island	Тема, форма и размер острова
 Themes	Темы
 Themes without an accent of their own use it, and follow when it changes	Темы без собственного акцента используют его и следуют за ним при смене
-Then go to another folder or app and drag them out again	Затем перейдите в другую папку или приложение и перетащите их туда
 There is no room for the pictures	Недостаточно места для изображений
 There is no room to work in	Не удалось создать временную папку
 There is no update	Обновлений нет
@@ -576,7 +575,6 @@ This needs Microsoft Office or LibreOffice	Для этого нужен Microsof
 Thunderstorm	Гроза
 Time's up	Время вышло
 Timer	Таймер
-To drag out again anywhere	Чтобы потом перетащить куда угодно
 To {}  ·  {}%	В {}  ·  {}%
 Today	Сегодня
 Today {} to {}	Сегодня от {} до {}
@@ -845,7 +843,6 @@ Pin lyrics over maximised windows	Закрепить текст песни по�
 Keep closed-island lyrics visible instead of shrinking to a thin line	Закрытый остров продолжает показывать текст песни вместо того, чтобы сворачиваться в тонкую линию
 Stay visible on notifications	Оставлять видимой при уведомлениях
 With Auto-hide on: keep the dock out while an app has an unread notification or flashes	При включённом автоскрытии: держать панель открытой, пока у приложения есть непрочитанное уведомление или оно мигает
-Asking Claude Code…	Спрашиваем Claude Code…
 Claude Code didn't say how much is used	Claude Code не сообщил, сколько использовано
 Session	Сеанс
 Week	Неделя
@@ -859,7 +856,6 @@ Connecting to {}	Подключение к {}
 Accept it on the phone	Примите на телефоне
 It shows the code {}	На нём показан код {}
 Sending: {}%	Отправка: {}%
-Looking for phones nearby	Поиск телефонов рядом
 Or scan the code with its camera	Или отсканируйте код его камерой
 The connection to the phone was lost	Связь с телефоном потеряна
 The phone can't take this	Телефон не может это принять
@@ -869,3 +865,15 @@ The phone is full	На телефоне нет места
 The phone didn't answer	Телефон не ответил
 A file can't be read	Не удаётся прочитать файл
 Folders can't be sent	Папки отправить нельзя
+Resets at {}	Обновится в {}
+Resets {}	Обновится {}
+Web	Сайт
+PC app	Приложение на ПК
+See the credit	Посмотреть кредит
+For later	На потом
+And drag them out somewhere else	А потом перетащите в другое место
+With Quick Share, nothing to install	Через Quick Share, без установки
+Scan the code with the camera	Отсканируйте код камерой
+Accept the file on the phone	Примите файл на телефоне
+Both on the same network	Оба в одной сети
+A button on the shelf and when you drag files. It uses Quick Share.	Кнопка на полке и при перетаскивании файлов. Использует Quick Share.

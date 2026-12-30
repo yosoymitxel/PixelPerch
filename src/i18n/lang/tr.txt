@@ -551,7 +551,6 @@ The window couldn't be opened.	Pencere açılamadı.
 Theme	Tema
 Theme, shape and size of the island	Adanın teması, şekli ve boyutu
 Themes	Temalar
-Then go to another folder or app and drag them out again	Sonra başka bir klasöre veya uygulamaya gidip yeniden dışarı sürükleyin
 There is no room for the pictures	Resimler için yer yok
 There is no room to work in	Geçici çalışma klasörü oluşturulamadı
 There is no update	Güncelleme yok
@@ -570,7 +569,6 @@ This needs Microsoft Office or LibreOffice	Bunun için Microsoft Office veya Lib
 Thunderstorm	Gök gürültülü fırtına
 Time's up	Süre doldu
 Timer	Zamanlayıcı
-To drag out again anywhere	İstediğiniz yere yeniden sürüklemek için
 To {}  ·  {}%	{} biçimine  ·  %{}
 Today	Bugün
 Today {} to {}	Bugün {} / {}
@@ -845,7 +843,6 @@ Pin lyrics over maximised windows	Şarkı sözlerini ekranı kaplayan pencereler
 Keep closed-island lyrics visible instead of shrinking to a thin line	Kapalı ada ince bir çizgiye dönüşmek yerine şarkı sözlerini göstermeye devam eder
 Stay visible on notifications	Bildirimlerde görünür kal
 With Auto-hide on: keep the dock out while an app has an unread notification or flashes	Otomatik gizleme açıkken: bir uygulamanın okunmamış bildirimi varken veya yanıp sönerken görev çubuğunu görünür tutar
-Asking Claude Code…	Claude Code'a soruluyor…
 Claude Code didn't say how much is used	Claude Code ne kadar kullanıldığını söylemedi
 Session	Oturum
 Week	Hafta
@@ -859,7 +856,6 @@ Connecting to {}	Bağlanılıyor: {}
 Accept it on the phone	Telefonda kabul edin
 It shows the code {}	Gösterdiği kod: {}
 Sending: {}%	Gönderiliyor: %{}
-Looking for phones nearby	Yakındaki telefonlar aranıyor
 Or scan the code with its camera	Veya kodu kamerasıyla tarayın
 The connection to the phone was lost	Telefonla bağlantı koptu
 The phone can't take this	Telefon bunu alamıyor
@@ -869,3 +865,15 @@ The phone is full	Telefon dolu
 The phone didn't answer	Telefon yanıt vermedi
 A file can't be read	Bir dosya okunamıyor
 Folders can't be sent	Klasörler gönderilemez
+Resets at {}	Yenilenme: {}
+Resets {}	Yenilenme: {}
+Web	Web
+PC app	PC uygulaması
+See the credit	Krediyi gör
+For later	Daha sonrası için
+And drag them out somewhere else	Sonra başka bir yere sürükleyin
+With Quick Share, nothing to install	Quick Share ile, kurulum gerekmez
+Scan the code with the camera	Kodu kamerayla tarayın
+Accept the file on the phone	Dosyayı telefonda kabul edin
+Both on the same network	İkisi de aynı ağda
+A button on the shelf and when you drag files. It uses Quick Share.	Rafta ve dosya sürüklerken bir düğme. Quick Share kullanır.

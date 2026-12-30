@@ -440,6 +440,19 @@ pub struct AiApp {
 
 #[derive(Clone, Debug, PartialEq, Deserialize)]
 #[serde(default, deny_unknown_fields)]
+pub struct ShelfCfg {
+    /// Offers to send files to a phone.
+    pub phone: bool,
+}
+
+impl Default for ShelfCfg {
+    fn default() -> Self {
+        Self { phone: true }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Deserialize)]
+#[serde(default, deny_unknown_fields)]
 pub struct CalendarCfg {
     /// A note on the island shortly before a followed calendar's events.
     pub notes: bool,
@@ -1035,6 +1048,7 @@ pub struct Config {
     pub preview: PreviewCfg,
     pub screenshots: ScreenshotsCfg,
     pub ai: AiCfg,
+    pub shelf: ShelfCfg,
 }
 
 impl Default for Config {
@@ -1060,6 +1074,7 @@ impl Default for Config {
             preview: PreviewCfg::default(),
             screenshots: ScreenshotsCfg::default(),
             ai: AiCfg::default(),
+            shelf: ShelfCfg::default(),
         };
         c.add_builtin_themes();
         c

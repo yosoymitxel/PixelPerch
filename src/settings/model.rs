@@ -124,13 +124,14 @@ fn row(label: &'static str, desc: &'static str, control: Control) -> Row {
 }
 
 /// Which rows share a card: a block control has one to itself, the tabs
-/// switched on and off share one, and a row marked apart starts a new one.
+/// switched on and off (and the shelf's own switch below its tab) share one,
+/// and a row marked apart starts a new one.
 pub fn cards(rows: &[Row]) -> Vec<Range<usize>> {
     let mut out: Vec<Range<usize>> = Vec::new();
     for (i, r) in rows.iter().enumerate() {
         let joins = i > 0 && {
             let prev = &rows[i - 1];
-            let tab = |c: &Control| matches!(c, Control::Panel(_));
+            let tab = |c: &Control| matches!(c, Control::Panel(_) | Control::Toggle { table: "shelf", .. });
             !r.apart && !r.control.is_block() && !prev.control.is_block() && tab(&r.control) == tab(&prev.control)
         };
         match out.last_mut() {
@@ -558,7 +559,12 @@ pub fn pages() -> Vec<Page> {
             colour: Rgba(0x13, 0xAF, 0xA8, 0xFF),
             rows: PANELS
                 .iter()
-                .filter_map(|name| PanelId::from_config_name(name).map(|id| row(id.title(), panel_words(id), Control::Panel(name))))
+                .filter_map(|name| PanelId::from_config_name(name).map(|id| (name, id)))
+                .flat_map(|(name, id)| {
+                    let phone = || row(k!("Send to phone"), k!("A button on the shelf and when you drag files. It uses Quick Share."), toggle("shelf", "phone", |c| c.shelf.phone));
+                    [Some(row(id.title(), panel_words(id), Control::Panel(name))), (id == PanelId::Shelf).then(phone)]
+                })
+                .flatten()
                 .chain([
                     row(
                         k!("Search key"),
@@ -836,7 +842,7 @@ mod tests {
         assert_eq!((behaviour.len(), behaviour[0].clone()), (1, 0..5));
         assert_eq!(cards_of("Data & about"), [0..1, 1..2, 2..3]);
         let tabs = cards_of("Tabs");
-        assert_eq!(tabs[0], 0..PANELS.len(), "tabs on and off share the first card");
+        assert_eq!(tabs[0], 0..PANELS.len() + 1, "tabs on and off share the first card, with sending below the shelf");
     }
 
     #[test]

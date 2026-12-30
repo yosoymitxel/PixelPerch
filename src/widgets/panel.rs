@@ -127,7 +127,7 @@ fn button(p: &mut Painter, r: RectF, a: WidgetAction, hits: &mut Vec<HitRegion>)
 }
 
 /// Points round a circle from the top, clockwise, for `part` (0..=1) of it.
-fn arc(cx: f32, cy: f32, r: f32, part: f32) -> Vec<Vector2> {
+pub(crate) fn arc(cx: f32, cy: f32, r: f32, part: f32) -> Vec<Vector2> {
     const STEPS: f32 = 96.0;
     let n = (STEPS * part.clamp(0.0, 1.0)).ceil().max(1.0) as usize;
     (0..=n)

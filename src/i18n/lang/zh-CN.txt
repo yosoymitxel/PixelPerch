@@ -558,7 +558,6 @@ Theme	主题
 Theme, shape and size of the island	灵动岛的主题、形状和大小
 Themes	主题
 Themes without an accent of their own use it, and follow when it changes	没有自己强调色的主题会使用它，并在它变化时跟随
-Then go to another folder or app and drag them out again	然后切换到其他文件夹或应用，再将其拖出
 There is no room for the pictures	没有空间存放图片
 There is no room to work in	无法创建临时文件夹
 There is no update	没有可用更新
@@ -576,7 +575,6 @@ This needs Microsoft Office or LibreOffice	需要 Microsoft Office 或 LibreOffi
 Thunderstorm	雷暴
 Time's up	时间到
 Timer	计时器
-To drag out again anywhere	可随时拖出到任意位置
 To {}  ·  {}%	转换为 {}  ·  {}%
 Today	今天
 Today {} to {}	今天 {} 至 {}
@@ -845,7 +843,6 @@ Pin lyrics over maximised windows	在最大化的窗口上方固定歌词
 Keep closed-island lyrics visible instead of shrinking to a thin line	灵动岛收起后仍显示歌词，不再缩成一条细线
 Stay visible on notifications	有通知时保持显示
 With Auto-hide on: keep the dock out while an app has an unread notification or flashes	开启自动隐藏时：只要应用有未读通知或正在闪烁，就保持程序坞可见
-Asking Claude Code…	正在询问 Claude Code…
 Claude Code didn't say how much is used	Claude Code 没有给出用量
 Session	会话
 Week	本周
@@ -859,7 +856,6 @@ Connecting to {}	正在连接 {}
 Accept it on the phone	请在手机上接受
 It shows the code {}	手机显示的代码：{}
 Sending: {}%	正在发送：{}%
-Looking for phones nearby	正在查找附近的手机
 Or scan the code with its camera	或用手机相机扫描二维码
 The connection to the phone was lost	与手机的连接已断开
 The phone can't take this	手机无法接收此内容
@@ -869,3 +865,15 @@ The phone is full	手机空间不足
 The phone didn't answer	手机没有回应
 A file can't be read	有文件无法读取
 Folders can't be sent	无法发送文件夹
+Resets at {}	{} 重置
+Resets {}	{} 重置
+Web	网页
+PC app	电脑应用
+See the credit	查看额度
+For later	稍后使用
+And drag them out somewhere else	之后可拖到其他地方
+With Quick Share, nothing to install	通过 Quick Share，无需安装
+Scan the code with the camera	用相机扫描二维码
+Accept the file on the phone	在手机上接受文件
+Both on the same network	两者在同一网络
+A button on the shelf and when you drag files. It uses Quick Share.	文件架上和拖动文件时的按钮。使用 Quick Share。

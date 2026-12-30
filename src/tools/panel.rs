@@ -371,7 +371,7 @@ impl Panel for ToolsPanel {
                 }
                 system::open(&dir.to_string_lossy());
             }
-            ToolAction::Choose => choose::choose(ctx.tx.clone()),
+            ToolAction::Choose => choose::choose(true, ctx.tx.clone()),
             ToolAction::Convert(to) => self.start(*to, ctx),
             ToolAction::Cancel => {
                 if let Work::Running { stop, .. } = &self.work {

@@ -250,11 +250,13 @@ the top says what dragging out does:
 
 ### Send files to a phone
 
-Drop files on "Send to phone", or press **To phone** on the shelf. Pick the phone, or
-scan the code with its camera, and accept on the phone. It is Android's own Quick
+Press **Choose files** on the empty shelf, drop files on "Send to phone", or press
+**To phone** with files on the shelf. Scan the code with the phone's camera, or pick
+the phone when it is listed, and accept on the phone. It is Android's own Quick
 Share: nothing to install there, and the files go straight through your network. PC
 and phone need to be on the same one; the PC may use a cable. Phones show up by
-themselves only when the PC has Bluetooth. Folders can't be sent.
+themselves only when the PC has Bluetooth. Folders can't be sent. The
+switch "Send to phone", below the shelf's own in Settings, Tabs, takes it all away.
 
 ### Convert files
 

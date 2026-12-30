@@ -30,6 +30,8 @@ pub struct News {
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum What {
+    /// How many bytes there are to send.
+    Size(u64),
     Phone(Seen),
     Talk(quick::News),
     Over(Result<(), End>),
@@ -45,8 +47,9 @@ pub fn look(run: u64, files: Vec<PathBuf>, tx: &EventSender) -> Sender<()> {
     let (stop, stopped) = channel::<()>();
     let (tell, seen) = (teller(run, tx), teller(run, tx));
     spawn("phones", move || {
-        if let Err(e) = quick::sendable(&files) {
-            return tell(What::Over(Err(e)));
+        match quick::sendable(&files) {
+            Ok(size) => tell(What::Size(size)),
+            Err(e) => return tell(What::Over(Err(e))),
         }
         let Some(look) = Look::new(run, move |s| seen(What::Phone(s))) else {
             return tell(What::Over(Err(End::Lost)));

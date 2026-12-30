@@ -558,7 +558,6 @@ Theme	Tema
 Theme, shape and size of the island	Tema, forma e tamanho da ilha
 Themes	Temas
 Themes without an accent of their own use it, and follow when it changes	Temas sem destaque próprio usam essa cor e a acompanham quando muda
-Then go to another folder or app and drag them out again	Depois vá a outra pasta ou aplicativo e arraste-os para fora
 There is no room for the pictures	Não há espaço para as imagens
 There is no room to work in	Não foi possível criar a pasta temporária
 There is no update	Não há atualização
@@ -576,7 +575,6 @@ This needs Microsoft Office or LibreOffice	Isso requer o Microsoft Office ou o L
 Thunderstorm	Tempestade
 Time's up	Tempo esgotado
 Timer	Temporizador
-To drag out again anywhere	Para arrastar de novo para qualquer lugar
 To {}  ·  {}%	Para {}  ·  {}%
 Today	Hoje
 Today {} to {}	Hoje de {} a {}
@@ -845,7 +843,6 @@ Pin lyrics over maximised windows	Fixar a letra sobre janelas maximizadas
 Keep closed-island lyrics visible instead of shrinking to a thin line	A ilha fechada continua mostrando a letra em vez de se reduzir a uma linha fina
 Stay visible on notifications	Manter visível com notificações
 With Auto-hide on: keep the dock out while an app has an unread notification or flashes	Com Ocultar automaticamente ativado: mantém o dock visível enquanto um aplicativo tiver notificações não lidas ou piscar
-Asking Claude Code…	Perguntando ao Claude Code…
 Claude Code didn't say how much is used	O Claude Code não disse quanto foi usado
 Session	Sessão
 Week	Semana
@@ -859,7 +856,6 @@ Connecting to {}	Conectando a {}
 Accept it on the phone	Aceite no celular
 It shows the code {}	Ele mostra o código {}
 Sending: {}%	Enviando: {}%
-Looking for phones nearby	Procurando celulares por perto
 Or scan the code with its camera	Ou leia o código com a câmera dele
 The connection to the phone was lost	A conexão com o celular caiu
 The phone can't take this	O celular não pode receber isto
@@ -869,3 +865,15 @@ The phone is full	O celular está cheio
 The phone didn't answer	O celular não respondeu
 A file can't be read	Não foi possível ler um arquivo
 Folders can't be sent	Não é possível enviar pastas
+Resets at {}	Renova às {}
+Resets {}	Renova {}
+Web	Web
+PC app	App do PC
+See the credit	Ver crédito
+For later	Para usar depois
+And drag them out somewhere else	E arraste-os para outra pasta ou app
+With Quick Share, nothing to install	Com o Quick Share, sem instalar nada
+Scan the code with the camera	Leia o código com a câmera
+Accept the file on the phone	Aceite o arquivo no celular
+Both on the same network	Os dois na mesma rede
+A button on the shelf and when you drag files. It uses Quick Share.	Botão na prateleira e ao arrastar arquivos. Usa o Quick Share.

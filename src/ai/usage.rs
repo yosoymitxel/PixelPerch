@@ -14,7 +14,7 @@ use chrono::{Datelike, Local, NaiveDate};
 use windows::Win32::System::Threading::{BELOW_NORMAL_PRIORITY_CLASS, CREATE_NO_WINDOW};
 
 use crate::events::{AppEvent, EventSender};
-use crate::i18n::tr;
+use crate::i18n::{tr, trf};
 use crate::log;
 use crate::taskbar::clock;
 
@@ -80,6 +80,15 @@ impl Limit {
         match m.day.filter(|d| *d != today) {
             Some(d) => format!("{} {time}", clock::weekday_of(d.year() as u16, d.month() as u16, d.day() as u16)),
             None => time,
+        }
+    }
+
+    /// The same as a sentence.
+    pub fn resets_text(&self, today: NaiveDate) -> String {
+        match self.resets {
+            Some(Moment { day: Some(d), .. }) if d != today => trf("Resets {}", &[&self.when(today)]),
+            Some(_) => trf("Resets at {}", &[&self.when(today)]),
+            None => String::new(),
         }
     }
 }

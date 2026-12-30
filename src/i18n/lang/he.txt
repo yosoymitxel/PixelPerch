@@ -624,7 +624,6 @@ Theme	ערכת נושא
 Theme, shape and size of the island	ערכת הנושא, הצורה והגודל של האי
 Themes	ערכות נושא
 Themes without an accent of their own use it, and follow when it changes	ערכות נושא ללא צבע הדגשה משלהן משתמשות בו, ומשתנות כשהוא משתנה
-Then go to another folder or app and drag them out again	לאחר מכן עבור לתיקייה או ליישום אחר וגרור אותם החוצה שוב
 There is no room for the pictures	אין מקום לתמונות
 There is no room to work in	אין מספיק מקום פנוי לעבודה
 There is no update	אין עדכון
@@ -643,7 +642,6 @@ This needs Microsoft Office or LibreOffice	לשם כך נדרש Microsoft Office
 Thunderstorm	סופת רעמים
 Time's up	הזמן נגמר
 Timer	טיימר
-To drag out again anywhere	כדי לגרור החוצה שוב לכל מקום
 To {}  ·  {}%	ל-{}  ·  {}%
 Today	היום
 Today {} to {}	היום {} עד {}
@@ -846,7 +844,6 @@ Pin lyrics over maximised windows	הצמדת מילות השיר מעל חלונ
 Keep closed-island lyrics visible instead of shrinking to a thin line	כשהאי סגור, הוא ממשיך להציג את מילות השיר במקום להצטמצם לקו דק
 Stay visible on notifications	השאר גלוי בעת התראות
 With Auto-hide on: keep the dock out while an app has an unread notification or flashes	כאשר הסתרה אוטומטית פעילה: משאיר את הסרגל גלוי כל עוד לאפליקציה יש התראה שלא נקראה או שהיא מהבהבת
-Asking Claude Code…	שואל את Claude Code…
 Claude Code didn't say how much is used	Claude Code לא אמר כמה נוצל
 Session	הפעלה
 Week	שבוע
@@ -860,7 +857,6 @@ Connecting to {}	מתחבר אל {}
 Accept it on the phone	יש לאשר בטלפון
 It shows the code {}	מוצג בו הקוד {}
 Sending: {}%	שולח: {}%
-Looking for phones nearby	מחפש טלפונים בקרבת מקום
 Or scan the code with its camera	או סריקת הקוד עם המצלמה שלו
 The connection to the phone was lost	החיבור לטלפון אבד
 The phone can't take this	הטלפון לא יכול לקבל את זה
@@ -870,3 +866,15 @@ The phone is full	הטלפון מלא
 The phone didn't answer	הטלפון לא ענה
 A file can't be read	אי אפשר לקרוא קובץ
 Folders can't be sent	אי אפשר לשלוח תיקיות
+Resets at {}	מתאפס ב-{}
+Resets {}	מתאפס {}
+Web	אתר
+PC app	יישום במחשב
+See the credit	הצגת הקרדיט
+For later	לאחר כך
+And drag them out somewhere else	ואז אפשר לגרור למקום אחר
+With Quick Share, nothing to install	עם Quick Share, בלי להתקין
+Scan the code with the camera	יש לסרוק את הקוד במצלמה
+Accept the file on the phone	יש לאשר את הקובץ בטלפון
+Both on the same network	שניהם באותה רשת
+A button on the shelf and when you drag files. It uses Quick Share.	כפתור במדף ובעת גרירת קבצים. משתמש ב-Quick Share.

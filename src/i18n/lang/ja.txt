@@ -558,7 +558,6 @@ Theme	テーマ
 Theme, shape and size of the island	アイランドのテーマ、形状、サイズ
 Themes	テーマ
 Themes without an accent of their own use it, and follow when it changes	独自のアクセントを持たないテーマはこの色を使い、変更にも追従します
-Then go to another folder or app and drag them out again	その後、別のフォルダーやアプリにドラッグして取り出します
 There is no room for the pictures	画像を保存する空き容量がありません
 There is no room to work in	一時フォルダーを作成できませんでした
 There is no update	更新はありません
@@ -576,7 +575,6 @@ This needs Microsoft Office or LibreOffice	Microsoft Office または LibreOffic
 Thunderstorm	雷雨
 Time's up	時間です
 Timer	タイマー
-To drag out again anywhere	どこにでもドラッグして取り出せます
 To {}  ·  {}%	{} に変換  ·  {}%
 Today	今日
 Today {} to {}	今日 {}～{}
@@ -845,7 +843,6 @@ Pin lyrics over maximised windows	最大化したウィンドウの上に歌詞�
 Keep closed-island lyrics visible instead of shrinking to a thin line	閉じたアイランドを細い線に縮めず、歌詞を表示し続けます
 Stay visible on notifications	通知がある間は表示を維持
 With Auto-hide on: keep the dock out while an app has an unread notification or flashes	自動非表示がオンのとき、未読通知または点滅中のアプリがある間はドックを表示したままにします
-Asking Claude Code…	Claude Code に確認中…
 Claude Code didn't say how much is used	Claude Code から使用量を取得できませんでした
 Session	セッション
 Week	週
@@ -859,7 +856,6 @@ Connecting to {}	{} に接続中
 Accept it on the phone	スマホで承認してください
 It shows the code {}	スマホに表示されるコード: {}
 Sending: {}%	送信中: {}%
-Looking for phones nearby	近くのスマホを探しています
 Or scan the code with its camera	またはスマホのカメラでコードを読み取ってください
 The connection to the phone was lost	スマホとの接続が切れました
 The phone can't take this	スマホがこれを受け取れません
@@ -869,3 +865,15 @@ The phone is full	スマホの空き容量がありません
 The phone didn't answer	スマホから応答がありません
 A file can't be read	読み取れないファイルがあります
 Folders can't be sent	フォルダーは送信できません
+Resets at {}	{} にリセット
+Resets {}	{} にリセット
+Web	ウェブ
+PC app	PC アプリ
+See the credit	クレジットを見る
+For later	あとで使う
+And drag them out somewhere else	あとで別の場所へドラッグできます
+With Quick Share, nothing to install	Quick Share で送信、インストール不要
+Scan the code with the camera	カメラでコードを読み取る
+Accept the file on the phone	スマホでファイルを承認する
+Both on the same network	どちらも同じネットワークで
+A button on the shelf and when you drag files. It uses Quick Share.	シェルフとファイルのドラッグ時に出るボタン。Quick Share を使います。

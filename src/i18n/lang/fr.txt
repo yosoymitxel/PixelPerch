@@ -558,7 +558,6 @@ Theme	Thème
 Theme, shape and size of the island	Thème, forme et taille de l'îlot
 Themes	Thèmes
 Themes without an accent of their own use it, and follow when it changes	Les thèmes sans accent propre l'utilisent et la suivent quand elle change
-Then go to another folder or app and drag them out again	Puis allez dans un autre dossier ou une autre application et faites-les glisser à nouveau
 There is no room for the pictures	Pas assez de place pour les images
 There is no room to work in	Impossible de créer le dossier temporaire
 There is no update	Aucune mise à jour
@@ -576,7 +575,6 @@ This needs Microsoft Office or LibreOffice	Microsoft Office ou LibreOffice est n
 Thunderstorm	Orage
 Time's up	Temps écoulé
 Timer	Minuteur
-To drag out again anywhere	Pour les faire glisser à nouveau n'importe où
 To {}  ·  {}%	Vers {}  ·  {} %
 Today	Aujourd'hui
 Today {} to {}	Aujourd'hui de {} à {}
@@ -845,7 +843,6 @@ Pin lyrics over maximised windows	Épingler les paroles au-dessus des fenêtres 
 Keep closed-island lyrics visible instead of shrinking to a thin line	L’îlot fermé continue d’afficher les paroles au lieu de se réduire à une ligne fine
 Stay visible on notifications	Rester visible lors des notifications
 With Auto-hide on: keep the dock out while an app has an unread notification or flashes	Avec le masquage automatique activé : garde le dock visible tant qu'une application a une notification non lue ou clignote
-Asking Claude Code…	Demande à Claude Code…
 Claude Code didn't say how much is used	Claude Code n'a pas dit combien est utilisé
 Session	Session
 Week	Semaine
@@ -859,7 +856,6 @@ Connecting to {}	Connexion à {}
 Accept it on the phone	Acceptez sur le téléphone
 It shows the code {}	Il affiche le code {}
 Sending: {}%	Envoi : {}%
-Looking for phones nearby	Recherche de téléphones à proximité
 Or scan the code with its camera	Ou scannez le code avec son appareil photo
 The connection to the phone was lost	La connexion au téléphone a été perdue
 The phone can't take this	Le téléphone ne peut pas recevoir ceci
@@ -869,3 +865,15 @@ The phone is full	Le téléphone est plein
 The phone didn't answer	Le téléphone n'a pas répondu
 A file can't be read	Un fichier est illisible
 Folders can't be sent	Impossible d'envoyer des dossiers
+Resets at {}	Renouvelé à {}
+Resets {}	Renouvelé {}
+Web	Web
+PC app	App du PC
+See the credit	Voir le crédit
+For later	Pour plus tard
+And drag them out somewhere else	Puis glissez-les vers un autre dossier
+With Quick Share, nothing to install	Avec Quick Share, rien à installer
+Scan the code with the camera	Scannez le code avec l'appareil photo
+Accept the file on the phone	Acceptez le fichier sur le téléphone
+Both on the same network	Tous deux sur le même réseau
+A button on the shelf and when you drag files. It uses Quick Share.	Un bouton sur l'étagère et quand vous glissez des fichiers. Utilise Quick Share.

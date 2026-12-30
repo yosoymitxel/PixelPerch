@@ -558,7 +558,6 @@ Theme	थीम
 Theme, shape and size of the island	आइलैंड की थीम, आकृति और आकार
 Themes	थीम
 Themes without an accent of their own use it, and follow when it changes	जिन थीम का अपना एक्सेंट नहीं है, वे इसे इस्तेमाल करती हैं और बदलने पर इसके साथ बदलती हैं
-Then go to another folder or app and drag them out again	फिर किसी दूसरे फ़ोल्डर या ऐप में जाकर उन्हें फिर से बाहर खींचें
 There is no room for the pictures	चित्रों के लिए जगह नहीं है
 There is no room to work in	अस्थायी फ़ोल्डर नहीं बनाया जा सका
 There is no update	कोई अपडेट नहीं है
@@ -576,7 +575,6 @@ This needs Microsoft Office or LibreOffice	इसके लिए Microsoft Offi
 Thunderstorm	आँधी-तूफ़ान
 Time's up	समय समाप्त
 Timer	टाइमर
-To drag out again anywhere	कहीं भी फिर से बाहर खींचने के लिए
 To {}  ·  {}%	{} में  ·  {}%
 Today	आज
 Today {} to {}	आज {} से {}
@@ -845,7 +843,6 @@ Pin lyrics over maximised windows	अधिकतम आकार की वि�
 Keep closed-island lyrics visible instead of shrinking to a thin line	बंद आइलैंड को पतली लाइन में समेटने के बजाय उस पर गाने के बोल दिखाते रहें
 Stay visible on notifications	सूचनाओं पर दृश्यमान रहें
 With Auto-hide on: keep the dock out while an app has an unread notification or flashes	ऑटो-हाइड चालू होने पर: जब तक किसी ऐप में अपठित सूचना हो या वह फ़्लैश कर रहा हो, डॉक को बाहर रखें
-Asking Claude Code…	Claude Code से पूछ रहे हैं…
 Claude Code didn't say how much is used	Claude Code ने नहीं बताया कि कितना इस्तेमाल हुआ
 Session	सत्र
 Week	सप्ताह
@@ -859,7 +856,6 @@ Connecting to {}	{} से कनेक्ट हो रहा है
 Accept it on the phone	फ़ोन पर स्वीकार करें
 It shows the code {}	उस पर यह कोड दिखता है: {}
 Sending: {}%	भेज रहे हैं: {}%
-Looking for phones nearby	आस-पास के फ़ोन खोज रहे हैं
 Or scan the code with its camera	या उसके कैमरे से कोड स्कैन करें
 The connection to the phone was lost	फ़ोन से कनेक्शन टूट गया
 The phone can't take this	फ़ोन इसे नहीं ले सकता
@@ -869,3 +865,15 @@ The phone is full	फ़ोन में जगह नहीं है
 The phone didn't answer	फ़ोन ने जवाब नहीं दिया
 A file can't be read	एक फ़ाइल पढ़ी नहीं जा सकती
 Folders can't be sent	फ़ोल्डर नहीं भेजे जा सकते
+Resets at {}	{} पर रीसेट
+Resets {}	{} पर रीसेट
+Web	वेब
+PC app	PC ऐप
+See the credit	क्रेडिट देखें
+For later	बाद के लिए
+And drag them out somewhere else	फिर उन्हें कहीं और खींचें
+With Quick Share, nothing to install	Quick Share से, कुछ इंस्टॉल नहीं करना
+Scan the code with the camera	कैमरे से कोड स्कैन करें
+Accept the file on the phone	फ़ोन पर फ़ाइल स्वीकार करें
+Both on the same network	दोनों एक ही नेटवर्क पर
+A button on the shelf and when you drag files. It uses Quick Share.	शेल्फ़ पर और फ़ाइलें खींचते समय एक बटन। Quick Share का इस्तेमाल करता है।

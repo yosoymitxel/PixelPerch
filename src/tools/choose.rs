@@ -1,4 +1,4 @@
-//! Files to convert, picked in Windows' own dialog.
+//! Files to convert, or to send to a phone, picked in Windows' own dialog.
 
 use std::sync::atomic::{AtomicBool, Ordering};
 
@@ -10,20 +10,25 @@ use windows::core::{HSTRING, PCWSTR, Result, w};
 use super::News;
 use super::convert::endings;
 use crate::events::{AppEvent, EventSender};
-use crate::log;
+use crate::i18n::tr;
+use crate::{log, shelf};
 
 /// Every ending that can be converted: "*.png;*.jpg;…"
 fn pattern() -> String {
     endings().map(|e| format!("*.{e}")).collect::<Vec<_>>().join(";")
 }
 
-fn pick() -> Result<Vec<String>> {
+fn pick(convert: bool) -> Result<Vec<String>> {
     unsafe {
         let dialog: IFileOpenDialog = CoCreateInstance(&FileOpenDialog, None, CLSCTX_INPROC_SERVER)?;
         dialog.SetOptions(dialog.GetOptions()? | FOS_ALLOWMULTISELECT | FOS_FORCEFILESYSTEM)?;
-        dialog.SetTitle(w!("Files to convert"))?;
-        let pattern = HSTRING::from(pattern());
-        dialog.SetFileTypes(&[COMDLG_FILTERSPEC { pszName: w!("Files that can be converted"), pszSpec: PCWSTR(pattern.as_ptr()) }])?;
+        if convert {
+            dialog.SetTitle(w!("Files to convert"))?;
+            let pattern = HSTRING::from(pattern());
+            dialog.SetFileTypes(&[COMDLG_FILTERSPEC { pszName: w!("Files that can be converted"), pszSpec: PCWSTR(pattern.as_ptr()) }])?;
+        } else {
+            dialog.SetTitle(&HSTRING::from(tr("Send to phone")))?;
+        }
         // Fails too when it is closed without a choice.
         dialog.Show(None)?;
         let items = dialog.GetResults()?;
@@ -37,8 +42,9 @@ fn pick() -> Result<Vec<String>> {
     }
 }
 
-/// Shows Windows' dialog (on a thread of its own: the island goes on).
-pub fn choose(tx: EventSender) {
+/// Shows Windows' dialog (on a thread of its own: the island goes on) for
+/// files to convert, or for any to send to a phone.
+pub fn choose(convert: bool, tx: EventSender) {
     static UP: AtomicBool = AtomicBool::new(false);
     if UP.swap(true, Ordering::Relaxed) {
         return;
@@ -47,8 +53,8 @@ pub fn choose(tx: EventSender) {
         unsafe {
             let _ = CoInitializeEx(None, COINIT_APARTMENTTHREADED);
         }
-        if let Ok(files) = pick() {
-            tx.send(AppEvent::Tool(News::Files(files)));
+        if let Ok(files) = pick(convert) {
+            tx.send(if convert { AppEvent::Tool(News::Files(files)) } else { AppEvent::Shelf(shelf::News::Chosen(files)) });
         }
         UP.store(false, Ordering::Relaxed);
     });

@@ -611,8 +611,8 @@ struct Out {
 
 /// Opens the files, all before the phone is asked: one that is gone shows at
 /// once, not half way.
-pub fn sendable(files: &[PathBuf]) -> Res<()> {
-    open(files).map(drop)
+pub fn sendable(files: &[PathBuf]) -> Res<u64> {
+    Ok(open(files)?.iter().map(|o| o.size).sum())
 }
 
 fn open(files: &[PathBuf]) -> Res<Vec<Out>> {

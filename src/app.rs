@@ -966,6 +966,9 @@ impl App {
     /// Files dragged over the island: the shelf shows where to drop them.
     fn on_shelf(&mut self, n: &crate::shelf::News) {
         use crate::shelf::News;
+        if matches!(n, News::Chosen(_)) && self.show_tab(PanelId::Shelf) {
+            self.held_until = Some(Self::now_ms() + DOCK_HOLD_MS);
+        }
         let (News::Over { x, y, .. } | News::Dropped { x, y, .. }) = n else { return };
         if !self.show_tab(PanelId::Shelf) {
             return;

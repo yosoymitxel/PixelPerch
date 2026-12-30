@@ -720,7 +720,7 @@ fn reads_rtl(s: &str, hebrew: bool) -> bool {
 }
 
 /// Draws without a window, for tests; a picture of it is kept in the folder
-/// NP_SHOTS names (as BGRA, "name-WxH.raw").
+/// NP_SHOTS names (as BGRA, "name-WxH.raw"), in the language NP_LANG names.
 #[cfg(test)]
 pub mod shot {
     use super::*;
@@ -874,6 +874,9 @@ pub mod shot {
 
     fn keep(name: &str, w: u32, h: u32, back: Rgba, f: impl FnOnce(&mut Painter)) {
         let px = drawn(&device(), (w * SCALE, h * SCALE), SCALE as f32, (0, 0), back, f);
+        if let Ok(lang) = std::env::var("NP_LANG") {
+            crate::i18n::apply(&lang);
+        }
         if let Some(dir) = std::env::var_os("NP_SHOTS") {
             std::fs::write(std::path::Path::new(&dir).join(format!("{name}-{}x{}.raw", w * SCALE, h * SCALE)), px).unwrap();
         }

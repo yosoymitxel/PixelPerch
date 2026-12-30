@@ -530,7 +530,6 @@ The window couldn't be opened.	Không thể mở cửa sổ.
 Theme	Chủ đề
 Theme, shape and size of the island	Chủ đề, hình dạng và kích thước của island
 Themes	Chủ đề
-Then go to another folder or app and drag them out again	Sau đó chuyển sang thư mục hoặc ứng dụng khác và kéo chúng ra lại
 There is no room for the pictures	Không đủ chỗ cho các ảnh
 There is no room to work in	Không thể tạo thư mục tạm
 There is no update	Không có bản cập nhật
@@ -549,7 +548,6 @@ This needs Microsoft Office or LibreOffice	Cần có Microsoft Office hoặc Lib
 Thunderstorm	Dông
 Time's up	Hết giờ
 Timer	Hẹn giờ
-To drag out again anywhere	Để kéo ra lại ở bất cứ đâu
 To {}  ·  {}%	Đến {}  ·  {}%
 Today	Hôm nay
 Today {} to {}	Hôm nay {} đến {}
@@ -845,7 +843,6 @@ Pin lyrics over maximised windows	Ghim lời bài hát trên cửa sổ phóng t
 Keep closed-island lyrics visible instead of shrinking to a thin line	Đảo khi đóng vẫn hiển thị lời bài hát thay vì thu lại thành một đường mảnh
 Stay visible on notifications	Giữ hiển thị khi có thông báo
 With Auto-hide on: keep the dock out while an app has an unread notification or flashes	Khi bật Tự động ẩn: giữ thanh dock hiển thị trong khi một ứng dụng có thông báo chưa đọc hoặc nhấp nháy
-Asking Claude Code…	Đang hỏi Claude Code…
 Claude Code didn't say how much is used	Claude Code không cho biết đã dùng bao nhiêu
 Session	Phiên
 Week	Tuần
@@ -859,7 +856,6 @@ Connecting to {}	Đang kết nối với {}
 Accept it on the phone	Hãy chấp nhận trên điện thoại
 It shows the code {}	Điện thoại hiện mã {}
 Sending: {}%	Đang gửi: {}%
-Looking for phones nearby	Đang tìm điện thoại ở gần
 Or scan the code with its camera	Hoặc quét mã bằng camera của điện thoại
 The connection to the phone was lost	Mất kết nối với điện thoại
 The phone can't take this	Điện thoại không nhận được nội dung này
@@ -869,3 +865,15 @@ The phone is full	Điện thoại đã đầy
 The phone didn't answer	Điện thoại không trả lời
 A file can't be read	Không đọc được một tệp
 Folders can't be sent	Không gửi được thư mục
+Resets at {}	Đặt lại lúc {}
+Resets {}	Đặt lại {}
+Web	Web
+PC app	Ứng dụng PC
+See the credit	Xem tín dụng
+For later	Để dùng sau
+And drag them out somewhere else	Rồi kéo chúng sang nơi khác
+With Quick Share, nothing to install	Bằng Quick Share, không cần cài đặt
+Scan the code with the camera	Quét mã bằng camera
+Accept the file on the phone	Chấp nhận tệp trên điện thoại
+Both on the same network	Cả hai cùng một mạng
+A button on the shelf and when you drag files. It uses Quick Share.	Một nút trên ngăn tệp và khi bạn kéo tệp. Dùng Quick Share.

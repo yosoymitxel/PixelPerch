@@ -58,6 +58,8 @@ pub enum News {
     /// Those looked for, and whether they are still there.
     Looked(Vec<(String, bool)>),
     Picture { of: String, size: (u32, u32), pixels: Vec<u8> },
+    /// Picked in Windows' dialog, to go to a phone.
+    Chosen(Vec<String>),
     /// From files on their way to a phone.
     Phone(crate::phone::News),
 }

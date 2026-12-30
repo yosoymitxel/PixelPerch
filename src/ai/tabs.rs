@@ -3,7 +3,7 @@
 //! Automation, as screen readers use it. Read only on a click, never kept or
 //! logged.
 
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use windows::Win32::Foundation::HWND;
 use windows::Win32::System::Com::{CLSCTX_INPROC_SERVER, CoCreateInstance};
@@ -30,8 +30,10 @@ const BROWSERS: [&str; 10] = [
 /// A browser that hangs holds up the click no longer than this per question.
 const ANSWER_MS: u32 = 2000;
 
-/// How long the address bar gets to follow a tab that was switched to.
-const SETTLE_STEPS: usize = 10;
+/// How long the address bar gets to follow a tab that was switched to, and
+/// how long looking through all the tabs with the name may take.
+const SETTLE: Duration = Duration::from_millis(300);
+const LOOK: Duration = Duration::from_millis(1500);
 const SETTLE_STEP: Duration = Duration::from_millis(30);
 
 /// Whether the address bar's text is a page of the site at `url`. Browsers
@@ -99,7 +101,7 @@ impl Reader {
     /// Switches to the window's tab with the site. Only a tab's title can be
     /// read before it is in front, so its address is checked then, and one
     /// that only mentions the name ("claude - Google Search") is left again.
-    fn switch(&self, window: &IUIAutomationElement, name: &str, url: &str) -> Result<bool> {
+    fn switch(&self, window: &IUIAutomationElement, name: &str, url: &str, until: Instant) -> Result<bool> {
         unsafe {
             let list = window.FindAllBuildCache(TreeScope_Descendants, &self.tabs, &self.cache)?;
             let mut front: Option<IUIAutomationSelectionItemPattern> = None;
@@ -117,10 +119,14 @@ impl Reader {
                 }
             }
             for item in &named {
+                if Instant::now() >= until {
+                    break;
+                }
                 if item.Select().is_err() {
                     continue;
                 }
-                for _ in 0..SETTLE_STEPS {
+                let settled = until.min(Instant::now() + SETTLE);
+                while Instant::now() < settled {
                     if self.shows(window, url) {
                         return Ok(true);
                     }
@@ -145,14 +151,17 @@ fn has_tabs(w: &TaskWindow) -> bool {
 /// Goes to the open tab of a website, or opens it in a new one. On a thread
 /// of its own: browsers may answer slowly.
 pub fn open(name: &str, url: &str) {
-    let (name, url) = (name.to_string(), url.to_string());
-    launch_in_background(move || {
+    let (name, target) = (name.to_string(), url.to_string());
+    let looking = launch_in_background(move || {
         let windows = winwatch::enum_tasks();
         let browsers: Vec<&TaskWindow> = windows.iter().filter(|w| has_tabs(w)).collect();
-        if !go_to(&browsers, &name, &url) {
-            system::open(&url);
+        if !go_to(&browsers, &name, &target) {
+            system::open(&target);
         }
     });
+    if !looking {
+        system::open(url);
+    }
 }
 
 /// Brings the tab that shows `url` forward. False when no browser has one.
@@ -169,11 +178,12 @@ fn go_to(browsers: &[&TaskWindow], name: &str, url: &str) -> bool {
     };
     // A window that can't be read (closed meanwhile, an administrator's) is skipped.
     let open: Vec<_> = browsers.iter().filter_map(|w| Some((w.hwnd, reader.window(w.hwnd).ok()?))).collect();
+    let until = Instant::now() + LOOK;
     // All tabs in front first: that switches nothing.
     let found = open
         .iter()
         .find(|(_, window)| reader.shows(window, url))
-        .or_else(|| open.iter().find(|(_, window)| reader.switch(window, name, url).unwrap_or(false)));
+        .or_else(|| open.iter().find(|(_, window)| reader.switch(window, name, url, until).unwrap_or(false)));
     if let Some((hwnd, _)) = found {
         winwatch::activate(*hwnd);
     }

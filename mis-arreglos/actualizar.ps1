@@ -67,6 +67,9 @@ try {
     }
 
     $env:CARGO_TARGET_DIR = Join-Path $raiz 'target'
+    # Rust puede no estar en el PATH, y el predeterminado puede no ser el de MSVC.
+    $env:Path += ";$env:USERPROFILE\.cargo\bin"
+    $env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
     Push-Location $prueba
     try { Correr cargo test --quiet; Correr cargo build --release } finally { Pop-Location }
     if ($Probar) { 'Ensayo bien: se puede aplicar, pasa las pruebas y compila. No se instaló nada.'; return }
